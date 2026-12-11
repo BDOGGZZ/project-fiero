@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Project Fiero</title>
+<meta name="claude:search" content="A multi page website for Project Fiero, a build of a 1988 Pontiac Fiero Formula that sat for 25 years. The home page has a searchable list of the build videos from YouTube, TikTok and Instagram and a suggestion box; other pages cover the story, the build, sponsors and contact. Styled like a garage workbench: taped paper cards on kraft, red, black and amber, condensed block headings and marker notes.">
+<meta name="description" content="Project Fiero: a 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix, Arizona. Watch the build videos, meet the sponsors and send a suggestion.">
+<meta name="theme-color" content="#141414">
+<meta property="og:title" content="Project Fiero">
+<meta property="og:description" content="A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M4 32 L28 8 L68 8 L68 32 Z' fill='%23B3261E'/%3E%3Crect x='40' y='14' width='22' height='6' fill='%23F5F3F0'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#B3261E;--redd:#8A1D17;--blk:#141414;--amb:#E8A33D;--paper:#F5F3F0;--kraft:#ECE4D6;--card:#FFFDF7;--ink:#141414;--mute:#3F3A34;--edge:#D6CBB8;--mark:#B3261E}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--kraft:#1c1916;--card:#26221e;--ink:#F5F3F0;--mute:#cfc7bc;--edge:#3a332b;--mark:#ff6a5c}}
+:root[data-theme=dark]{color-scheme:dark;--kraft:#1c1916;--card:#26221e;--ink:#F5F3F0;--mute:#cfc7bc;--edge:#3a332b;--mark:#ff6a5c}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--kraft);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:22px}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-family:"Permanent Marker",cursive;color:var(--mark);font-size:20px;display:inline-block;transform:rotate(-1.5deg);margin-bottom:6px}
+.small{font-family:"Courier Prime",monospace;font-size:14px;color:var(--mute)}
+nav{position:sticky;top:0;z-index:5;background:var(--blk);color:var(--paper);padding:env(safe-area-inset-top,0px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+nav .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
+.logo span{font-family:Oswald,sans-serif;font-weight:700;font-size:22px;letter-spacing:1px}
+.logo i{font-style:normal;color:var(--amb)}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px;padding:10px 0;color:#e6e1da;border-bottom:3px solid transparent}
+nav a.l:hover{color:var(--amb)}
+nav a.l[aria-current=page]{color:#fff;border-bottom-color:var(--red)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+[hidden]{display:none!important}
+.hero{background:var(--blk);color:var(--paper);position:relative;overflow:hidden;padding-bottom:0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(120deg,transparent 52%,var(--red) 52%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(48px,8vw,96px);line-height:.95}
+.hero h1 i{font-style:normal;color:var(--amb);display:block}
+.hero p{font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:#e6e1da}
+.hero .copy{padding-bottom:clamp(40px,6vw,88px)}
+.phead{background:var(--blk);color:var(--paper);border-bottom:10px solid var(--red)}
+.phead h1{font-size:clamp(40px,6vw,72px);margin:0}
+.phead .note{color:var(--amb)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:3px;margin:0 10px 10px 0;font:700 16px Barlow,sans-serif;cursor:pointer}
+.btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.amb{background:var(--amb);color:var(--blk)}
+.btn:disabled{opacity:.5;cursor:default}
+.car{display:block;width:100%;height:auto}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:2px;box-shadow:0 2px 6px rgba(60,40,20,.15);padding:28px;position:relative}
+.card::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(232,163,61,.55);transform:rotate(-4deg)}
+.grid>.card:nth-child(3n+2)::before{left:28%;transform:rotate(3deg)}
+.grid>.card:nth-child(3n)::before{left:70%;transform:rotate(-2deg)}
+.grid>.card:nth-child(odd){transform:rotate(-.4deg)}.grid>.card:nth-child(even){transform:rotate(.5deg)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:36px}
+/* videos */
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:20px 0 14px}
+input,textarea,select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:3px;padding:10px 14px;min-height:48px;width:100%}
+input:focus,textarea:focus{border-color:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;border-radius:22px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--kraft)}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 22px;margin-top:30px}
+.vid{display:flex;flex-direction:column;text-decoration:none;padding:0;overflow:hidden}
+.vid .th{aspect-ratio:16/9;background:linear-gradient(120deg,var(--blk) 55%,var(--red) 55%);color:var(--paper);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.vid .th b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(20px,2vw,24px);line-height:1.05;max-width:85%}
+.vid .th span{font-family:"Courier Prime",monospace;font-size:13px;color:var(--amb)}
+.vid .meta{display:flex;justify-content:space-between;gap:10px;padding:12px 18px;font-size:15px}
+.vid .meta em{font-style:normal;font-weight:700;color:var(--mark)}
+.vid:hover .th{background:linear-gradient(120deg,var(--blk) 50%,var(--amb) 50%)}
+.tag{display:inline-block;padding:2px 8px;border-radius:2px;font:700 13px Barlow,sans-serif}
+.empty{grid-column:1/-1;padding:28px;text-align:center}
+/* suggestion */
+.sugg{background:var(--blk);color:var(--paper)}
+.sugg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sugg .note{color:var(--amb)}
+.sugg form{background:var(--card);color:var(--ink);padding:26px;border-radius:3px;display:grid;gap:14px;transform:rotate(.4deg)}
+.sugg label{font-weight:700;font-size:15px;display:grid;gap:6px}
+textarea{min-height:120px;resize:vertical}
+#sstat{min-height:1.5em;margin:0;font-weight:600}
+#mine{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+#mine li{background:#22201e;padding:10px 14px;font-size:15px;border-left:4px solid var(--amb)}
+/* story */
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ink)}
+.specs div{padding:18px 16px 0 0}
+.specs strong{display:block;font-family:Oswald,sans-serif;font-size:clamp(26px,3.4vw,40px);color:var(--mark);line-height:1.1;text-transform:uppercase}
+.specs span{font-size:15px;color:var(--mute)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:40px}
+.story p{max-width:62ch}
+/* build */
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.now .big{background:var(--red);color:#fff;padding:28px;border-radius:3px}
+.now .big b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(30px,3.6vw,44px);line-height:1.05}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;background:var(--blk);color:var(--paper);padding:16px 20px;align-items:baseline}
+.steps em{font-style:normal;font-family:"Courier Prime",monospace;font-size:14px;color:var(--amb)}
+.steps li.later{background:#2a2624}
+.steps li.later em{color:#bdb6ac}
+/* sponsors */
+.sphead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.partner{display:flex;gap:20px;align-items:center;background:var(--blk);color:var(--paper);border-color:var(--blk)}
+.partner b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:28px;line-height:1.05;display:block}
+.partner p{margin:6px 0 0;color:#cfcac4;font-size:15px}
+.offer{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.offer li{padding-left:28px;position:relative}
+.offer li::before{content:"";position:absolute;left:0;top:.55em;width:16px;height:9px;background:var(--red);clip-path:polygon(0 100%,40% 0,100% 0,100% 100%)}
+.zones div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding:8px 0;font-size:15px}
+.zones div:last-child{border:0}
+.zones span:last-child{font-family:"Courier Prime",monospace;font-size:14px;color:var(--mute);text-align:right}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bcard{background:var(--blk);color:var(--paper);border-radius:3px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:rotate(-1deg)}
+.bcard b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:26px;display:block}
+.bcard .r{color:var(--amb);font-size:15px;margin-bottom:12px}
+.bcard p{margin:0;font-size:16px;overflow-wrap:anywhere}
+.follow{display:grid;gap:12px;margin-top:28px}
+.follow a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 20px;background:var(--card);border:1px solid var(--edge);text-decoration:none;border-left:6px solid var(--red)}
+.follow a:hover{background:var(--red);color:#fff}
+.follow b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:22px}
+footer{background:var(--blk);color:#cfcac4;font-size:15px;border-top:10px solid var(--red)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+@media(min-width:1400px){.vids{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:none){.vid:hover .th{background:linear-gradient(120deg,var(--blk) 55%,var(--red) 55%)}}
+@media(max-width:900px){
+ .hero .wrap,.story,.now,.sphead,.contact,.sugg .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .copy{padding-bottom:0}
+ .grid,.vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){.grid,.vids{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}nav a.l{font-size:14px}nav .wrap{gap:4px 16px}.search{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="#home" aria-label="Project Fiero home"><svg width="44" height="24" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg><span>PROJECT <i>FIERO</i></span></a>
+ <a class="l" href="#home">Videos</a><a class="l" href="#story">Story</a><a class="l" href="#build">Build</a><a class="l" href="#sponsors">Sponsors</a><a class="l" href="#contact">Contact</a>
+</div></nav>
+
+<main>
+<!-- HOME -->
+<div class="view" id="v-home">
+ <header class="hero band">
+  <div class="wrap">
+   <div class="copy">
+    <span class="note">Est. 1988</span>
+    <h1>Project <i>Fiero</i></h1>
+    <p>A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in a Phoenix garage. Find any build video below.</p>
+    <a class="btn" href="#videos" id="jump">Search the videos</a><a class="btn alt" href="#sponsors">Partner with us</a>
+   </div>
+   <svg class="car" viewBox="0 0 760 340" role="img" aria-label="Illustration of a red 1988 Fiero Formula, a low wedge shaped mid engine coupe with pop up headlights">
+    <defs>
+     <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8392f"/><stop offset="1" stop-color="#8A1D17"/></linearGradient>
+     <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a33d"/><stop offset="1" stop-color="#1f1a17"/></linearGradient>
+    </defs>
+    <ellipse cx="370" cy="300" rx="310" ry="16" fill="#000" opacity=".45"/>
+    <path d="M95 252 L118 222 L210 204 L300 158 Q330 146 380 146 L470 150 Q500 152 520 166 L585 204 L640 212 Q660 216 660 236 L660 270 Q660 282 646 282 L110 282 Q92 282 92 268Z" fill="url(#bd)"/>
+    <path d="M300 160 Q330 150 380 150 L462 154 Q490 156 506 168 L548 200 L268 202Z" fill="url(#gl)"/>
+    <path d="M402 152 L412 200" stroke="#5e130f" stroke-width="7"/>
+    <path d="M520 166 L585 204 L640 212 Q650 214 654 222 L560 216Z" fill="#5e130f" opacity=".5"/>
+    <rect x="122" y="212" width="56" height="8" rx="2" fill="#141414" transform="rotate(-11 150 216)"/>
+    <path d="M92 260 L660 260" stroke="#141414" stroke-width="14"/>
+    <path d="M118 222 L210 204" stroke="#ff9d93" stroke-width="3" opacity=".7"/>
+    <rect x="96" y="236" width="34" height="8" rx="2" fill="#F5F3F0"/>
+    <rect x="626" y="228" width="30" height="10" rx="2" fill="#ff2a2a"/>
+    <path d="M440 222 L520 222" stroke="#141414" stroke-width="3" opacity=".5"/>
+    <text x="250" y="254" font-family="Oswald,sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#F5F3F0">FORMULA</text>
+    <circle cx="200" cy="280" r="38" fill="#0b0b0b"/><circle cx="200" cy="280" r="22" fill="#a9adb1"/><circle cx="200" cy="280" r="7" fill="#2a2a2a"/>
+    <circle cx="560" cy="280" r="38" fill="#0b0b0b"/><circle cx="560" cy="280" r="22" fill="#a9adb1"/><circle cx="560" cy="280" r="7" fill="#2a2a2a"/>
+    <text x="560" y="120" font-family="Permanent Marker,cursive" font-size="20" fill="#E8A33D" transform="rotate(-4 560 120)">pop up headlights</text>
+    <path d="M560 128 Q470 150 175 205" fill="none" stroke="#E8A33D" stroke-width="2" stroke-dasharray="5 5"/>
+   </svg>
+  </div>
+ </header>
+
+ <section class="band" id="videos">
+  <div class="wrap">
+   <span class="note">Every episode so far</span>
+   <h2>Find a video</h2>
+   <div class="search">
+    <input id="q" type="search" placeholder="Search videos, like fuel, mounts or shifter" aria-label="Search videos" autocomplete="off">
+    <div class="chips" id="plat" role="group" aria-label="Filter by platform"></div>
+   </div>
+   <p class="small" id="count" aria-live="polite"></p>
+   <div class="vids" id="vids"></div>
+  </div>
+ </section>
+
+ <section class="sugg band" id="suggest">
+  <div class="wrap">
+   <div>
+    <span class="note">Suggestion box</span>
+    <h2>What should happen next?</h2>
+    <p style="color:#e6e1da">Ideas for the next video, tips on the build, parts leads or anything you would like to see. Every suggestion is read.</p>
+    <p class="small" style="color:#cfc7bc">Suggestions go only to Project Fiero and are not shown to other visitors.</p>
+    <ul id="mine" hidden></ul>
+   </div>
+   <form id="sform" novalidate>
+    <label for="stopic">Topic
+     <select id="stopic"><option>Video idea</option><option>Build tip or advice</option><option>Parts lead</option><option>Website</option><option>Something else</option></select>
+    </label>
+    <label for="stext">Your suggestion
+     <textarea id="stext" maxlength="1000" placeholder="Type your idea here"></textarea>
+    </label>
+    <label for="sname">Name or handle (optional)
+     <input id="sname" maxlength="60" autocomplete="nickname">
+    </label>
+    <div><button class="btn" id="ssend" type="submit">Send suggestion</button></div>
+    <p id="sstat" aria-live="polite"></p>
+   </form>
+  </div>
+ </section>
+</div>
+
+<!-- STORY -->
+<div class="view" id="v-story" hidden>
+ <header class="phead band"><div class="wrap"><span class="note">The car</span><h1>The story</h1></div></header>
+ <section class="band"><div class="wrap">
+  <div class="specs">
+   <div><strong>1988</strong><span>Pontiac Fiero Formula</span></div>
+   <div><strong>2.8L V6</strong><span>Stock, multiport fuel injection</span></div>
+   <div><strong>5 speed</strong><span>Manual transmission</span></div>
+   <div><strong>25 yrs</strong><span>Time the car sat before the build</span></div>
+  </div>
+  <div class="story">
+   <div><p>Project Fiero is Brayden Dossey's restoration of a 1988 Pontiac Fiero Formula in a garage in Phoenix, Arizona. The car sat for 25 years, and the goal is to make it reliable and get it back on the road.</p></div>
+   <div><p>The whole build is shared as it happens, the wins and the setbacks. Advice from the Fiero community and help from partners has made a real difference, and it is always appreciated.</p></div>
+  </div>
+  <a class="btn" href="#home">Watch the videos</a>
+ </div></section>
+</div>
+
+<!-- BUILD -->
+<div class="view" id="v-build" hidden>
+ <header class="phead band"><div class="wrap"><span class="note">Where it stands</span><h1>The build</h1></div></header>
+ <section class="band"><div class="wrap">
+  <div class="now">
+   <div class="big"><span class="small" style="color:#ffe1d0">Current goal</span><b>Get the engine running</b></div>
+   <ol class="steps" id="steps"></ol>
+  </div>
+  <p class="small" style="margin-top:18px">Later stages are the general plan and may change as the car reveals its surprises.</p>
+ </div></section>
+</div>
+
+<!-- SPONSORS -->
+<div class="view" id="v-sponsors" hidden>
+ <header class="phead band"><div class="wrap"><span class="note">Sponsors and partners</span><h1>Help bring a Fiero back</h1></div></header>
+ <section class="band"><div class="wrap">
+  <div class="sphead">
+   <p style="max-width:58ch;margin:0">Project Fiero is open to working with companies and local shops who would like to be part of the build. Every partner is thanked on the channels, and anything offered is genuinely appreciated.</p>
+   <div class="card partner">
+    <svg width="72" height="40" viewBox="0 0 72 40" aria-hidden="true" style="flex:none"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg>
+    <div><span class="small" style="color:var(--amb)">Current partner</span><b>West Coast Fiero</b><p>Thank you for supporting the build.</p></div>
+   </div>
+  </div>
+  <div class="grid">
+   <div class="card"><span class="note">What partners get</span><ul class="offer" id="offer"></ul></div>
+   <div class="card zones"><span class="note">Decal zones</span><div id="zones"></div><p class="small" style="margin:10px 0 0">Placement ideas only, worked out with each partner.</p></div>
+   <div class="card"><span class="note">Coming on camera</span>
+    <p>The next phase of the build puts parts and tools on camera, which is a good time to get involved.</p>
+    <p style="margin:0">To talk about partnering, send an email to <b>dossbray65@gmail.com</b>. A short sponsor kit and current numbers are available on request.</p>
+   </div>
+  </div>
+ </div></section>
+</div>
+
+<!-- CONTACT -->
+<div class="view" id="v-contact" hidden>
+ <header class="phead band"><div class="wrap"><span class="note">Get in touch</span><h1>Contact</h1></div></header>
+ <section class="band"><div class="wrap">
+  <div class="contact">
+   <div>
+    <p style="max-width:52ch">Questions, advice, parts leads or partnership ideas are all welcome. Email is the best way to reach the project.</p>
+    <a class="btn" href="mailto:dossbray65@gmail.com">Email Project Fiero</a><button class="btn alt" id="copy" type="button">Copy email</button><span id="copied" aria-live="polite"></span>
+   </div>
+   <div class="bcard"><b>Brayden Dossey</b><p class="r">Builder, Project Fiero</p><p>dossbray65@gmail.com</p><p>Instagram, TikTok, YouTube: @project_fiero</p></div>
+  </div>
+  <h2 style="margin-top:56px">Follow along</h2>
+  <div class="follow" id="chan"></div>
+ </div></section>
+</div>
+</main>
+
+<footer class="band" style="padding-top:28px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))">
+ <div class="wrap"><span class="logo"><svg width="44" height="24" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg><span style="color:#F5F3F0">PROJECT <i>FIERO</i></span></span><span>A 1988 Fiero Formula build in Phoenix, Arizona</span><span>dossbray65@gmail.com</span></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* pages */
+const pages=['home','story','build','sponsors','contact'];
+const show=()=>{
+ const h=location.hash.slice(1);
+ const p=pages.includes(h)?h:(h==='videos'||h==='suggest')?'home':'home';
+ for(const n of pages)$('v-'+n).hidden=n!==p;
+ for(const a of document.querySelectorAll('nav a.l')){if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(h==='videos'||h==='suggest')$(h).scrollIntoView();else window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);
+
+/* videos */
+const V=[
+ ["YouTube","15 Year Old Brings a 1988 Fiero Formula Back to Life | Project Fiero Trailer","Nov 26, 2026","0:58","https://www.youtube.com/watch?v=MIUnLk-QL2g","trailer intro start"],
+ ["YouTube","1988 Pontiac Fiero Formula Full Walkaround After Sitting 25 Years","Nov 26, 2026","2:12","https://www.youtube.com/watch?v=oUmnFTPe9SA","walkaround tour"],
+ ["YouTube","Pulling the 25 Year Old Fuel Sending Unit | Build Ep. 1","Nov 26, 2026","3:02","https://www.youtube.com/watch?v=APNWeX2Ub34","fuel tank sending unit rust episode 1"],
+ ["YouTube","This Fiero Sat for 25 Years","Nov 26, 2026","0:13","https://www.youtube.com/watch?v=r0tF5GM9HlA","short"],
+ ["YouTube","Our 1988 Fiero Formula Won't Shift","Nov 26, 2026","0:13","https://www.youtube.com/watch?v=gKcuk1n8c3w","shifter cables transmission short"],
+ ["YouTube","West Coast Fiero Is Backing Our 1988 Fiero Formula Build","Nov 26, 2026","1:36","https://www.youtube.com/watch?v=rV6hP-9Pvhk","sponsor partner engine transmission mounts stickers"],
+ ["YouTube","You Pick What Happens Next to Our 1988 Fiero Formula","Nov 26, 2026","0:25","https://www.youtube.com/watch?v=cjHN4-dxUdY","vote shifter cables engine mounts"],
+ ["TikTok","New beginnings, bigger plans","Nov 24, 2026","1:02","https://www.tiktok.com/@project_fiero/video/7711792669860613407","start intro"],
+ ["TikTok","25 years of rust: pulling the fuel sending unit, Ep. 1","Nov 24, 2026","3:05","https://www.tiktok.com/@project_fiero/video/7711792671806786846","fuel tank sending unit rust episode 1"],
+ ["TikTok","Our first parts sponsor: West Coast Fiero","Nov 24, 2026","1:40","https://www.tiktok.com/@project_fiero/video/7711788964834823455","sponsor partner engine transmission mounts stickers"],
+ ["TikTok","No cup holder, but file storage","Nov 24, 2026","0:27","https://www.tiktok.com/@project_fiero/video/7711786697578663199","interior funny"],
+ ["TikTok","You pick what happens next: shifter cables or engine mounts","Nov 26, 2026","0:25","https://www.tiktok.com/@project_fiero/video/7712660211823136030","vote shifter cables engine mounts"],
+ ["Instagram","New beginnings, bigger plans","Nov 4, 2026","Reel","https://www.instagram.com/reel/DfVyl_Jgwi9/","start intro"],
+ ["Instagram","25 years of rust: pulling the fuel sending unit, Ep. 1","Nov 4, 2026","Reel","https://www.instagram.com/reel/DfWSayRopjT/","fuel tank sending unit rust episode 1"],
+ ["Instagram","First power in 25 years: fan, headlight and speakers","Nov 5, 2026","Reel","https://www.instagram.com/reel/DfYKRaxINUI/","electrical battery power radio speakers headlight fan wiring"],
+ ["Instagram","No cup holder, but file storage","Nov 5, 2026","Reel","https://www.instagram.com/reel/DfYsT3yokcX/","interior funny"],
+ ["Instagram","Our first parts sponsor: West Coast Fiero","Nov 23, 2026","Reel","https://www.instagram.com/reel/DgG82tjBmyO/","sponsor partner engine transmission mounts stickers"],
+ ["Instagram","1 or 2: you pick what happens next","Nov 25, 2026","Reel","https://www.instagram.com/reel/DgLMnIZzKnI/","vote shifter cables engine mounts"],
+ ["Instagram","Quick update: working on the engine mounts","Dec 2, 2026","Reel","https://www.instagram.com/reel/DgeW_cahmsi/","engine mounts update psa push pull"]
+];
+const plats=['All','YouTube','TikTok','Instagram'];
+let plat='All';
+$('plat').innerHTML=plats.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==='All'}">${p}</button>`).join('');
+$('plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plat=b.dataset.p;for(const x of $('plat').children)x.setAttribute('aria-pressed',x===b);draw()});
+const draw=()=>{
+ const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+ const list=V.filter(v=>(plat==='All'||v[0]===plat)&&words.every(w=>(v[0]+' '+v[1]+' '+v[5]).toLowerCase().includes(w)));
+ $('count').textContent=list.length+' of '+V.length+' videos';
+ $('vids').innerHTML=list.length?list.map(([p,t,d,l,u])=>`<a class="card vid" href="${esc(u)}"><div class="th"><span>${esc(p)}</span><b>${esc(t)}</b></div><div class="meta"><span>${esc(d)}</span><em>${esc(l)} &nbsp;Watch</em></div></a>`).join('')
+  :`<div class="card empty"><p style="margin:0">No videos match that search yet. Try fuel, mounts or shifter, or send it as a video idea in the suggestion box below.</p></div>`;
+};
+$('q').addEventListener('input',draw);
+draw();
+
+/* build */
+const steps=[["Now","Getting the engine running after 25 years"],["Coming next","Engine and transmission mount install, with before and after footage"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
+$('steps').innerHTML=steps.map(([w,t,l])=>`<li${l?' class="later"':''}><em>${w}</em><span>${t}</span></li>`).join('');
+
+/* sponsors */
+const offer=["Your decal on the car at Phoenix car shows and meets","Videos on YouTube showing your products being used on the build","Build updates on Instagram with your company tagged","A spot in the sponsor section of the @project_fiero profile","High quality photos you are welcome to use","A short report each month so you can follow along"];
+$('offer').innerHTML=offer.map(o=>`<li>${o}</li>`).join('');
+const zones=[["Rear quarter window","Partner logo 1"],["Lower door, behind front wheel","Partner logo 2"],["Rear bumper corner","Partner logo 3"],["Windshield top banner","PROJECT FIERO"]];
+$('zones').innerHTML=zones.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
+
+/* contact */
+const chans=[["YouTube","@project_fiero","https://www.youtube.com/channel/UCbBqU2iEzsyot6LBJco02_Q"],["TikTok","@project_fiero","https://www.tiktok.com/@project_fiero"],["Instagram","@project_fiero","https://www.instagram.com/project_fiero/"]];
+$('chan').innerHTML=chans.map(([n,h,u])=>`<a href="${u}"><b>${n}</b><span>${h}</span></a>`).join('');
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('dossbray65@gmail.com');$('copied').textContent='Copied'}catch(e){$('copied').textContent='dossbray65@gmail.com'}});
+
+/* suggestion box */
+let db=null,uid=null;
+const stat=$('sstat');
+const showMine=items=>{
+ const ul=$('mine');
+ if(!items.length){ul.hidden=true;return}
+ ul.hidden=false;
+ ul.innerHTML='<li style="border:0;background:none;padding:0"><b>Your suggestions so far</b></li>'+items.slice(-5).reverse().map(i=>`<li>${esc(i.topic)}: ${esc(i.text)}</li>`).join('');
+};
+const ready=(async()=>{
+ try{
+  if(!window.claude?.use)return false;
+  const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+  if(!d||!u)return false;
+  uid=await u.id(); if(!uid)return false;
+  db=d;
+  const snap=await db.doc('suggestions/'+uid).get();
+  if(snap.exists)showMine(snap.data().items||[]);
+  return true;
+ }catch(e){return false}
+})();
+$('sform').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const text=$('stext').value.trim();
+ if(!text){stat.textContent='Please type a suggestion first.';$('stext').focus();return}
+ $('ssend').disabled=true;stat.textContent='Sending...';
+ const ok=await Promise.race([ready,new Promise(r=>setTimeout(()=>r(false),10000))]);
+ if(!ok||!db){
+  const name=$('sname').value.trim();
+  const body=text+(name?'\n\nFrom: '+name:'');
+  const href='mailto:dossbray65@gmail.com?subject='+encodeURIComponent('Project Fiero suggestion: '+$('stopic').value)+'&body='+encodeURIComponent(body);
+  stat.innerHTML='Almost done. Tap below to send your suggestion by email to dossbray65@gmail.com.<br><a class="btn amb" style="margin-top:10px" id="smail"></a>';
+  const a=$('smail');a.href=href;a.textContent='Send by email';
+  $('ssend').disabled=false;return;
+ }
+ try{
+  const ref=db.doc('suggestions/'+uid);
+  const snap=await ref.get();
+  const items=snap.exists?[...(snap.data().items||[])]:[];
+  items.push({topic:$('stopic').value,text,name:$('sname').value.trim(),at:new Date().toISOString()});
+  await ref.set({items:items.slice(-50)});
+  showMine(items);
+  $('stext').value='';
+  stat.textContent='Thank you! Your suggestion was sent.';
+ }catch(err){
+  stat.textContent='Sorry, that did not send. Please try again, or email dossbray65@gmail.com.';
+ }
+ $('ssend').disabled=false;
+});
+
+show();
+}
+</script>
+</body>
+</html>

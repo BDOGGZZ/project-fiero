@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Project Fiero</title>
-<meta name="claude:search" content="A multi page website for Project Fiero, a build of a 1988 Pontiac Fiero Formula that sat for 25 years. The home page has a searchable list of the build videos from YouTube, TikTok and Instagram and a suggestion box; other pages cover the story, the build, sponsors and contact. Styled like a garage workbench: taped paper cards on kraft, red, black and amber, condensed block headings and marker notes.">
+<meta name="claude:search" content="A multi page website for Project Fiero, a build of a 1988 Pontiac Fiero Formula that sat for 25 years. The home page has a searchable list of the build videos from YouTube, TikTok and Instagram and a suggestion box; other pages cover the story, the build, sponsors and contact. Styled like a garage workbench with a graffiti wall: spray painted tags on dark brick, taped paper cards on kraft, red, black and amber.">
 <meta name="description" content="Project Fiero: a 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix, Arizona. Watch the build videos, meet the sponsors and send a suggestion.">
 <meta name="theme-color" content="#141414">
 <meta property="og:title" content="Project Fiero">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M4 32 L28 8 L68 8 L68 32 Z' fill='%23B3261E'/%3E%3Crect x='40' y='14' width='22' height='6' fill='%23F5F3F0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Courier+Prime&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Courier+Prime&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--red:#B3261E;--redd:#8A1D17;--blk:#141414;--amb:#E8A33D;--paper:#F5F3F0;--kraft:#ECE4D6;--card:#FFFDF7;--ink:#141414;--mute:#3F3A34;--edge:#D6CBB8;--mark:#B3261E}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--kraft:#1c1916;--card:#26221e;--ink:#F5F3F0;--mute:#cfc7bc;--edge:#3a332b;--mark:#ff6a5c}}
@@ -41,15 +41,20 @@ nav a.l:hover{color:var(--amb)}
 nav a.l[aria-current=page]{color:#fff;border-bottom-color:var(--red)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
 [hidden]{display:none!important}
-.hero{background:var(--blk);color:var(--paper);position:relative;overflow:hidden;padding-bottom:0}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(120deg,transparent 52%,var(--red) 52%)}
+.hero{background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23211e1c'/%3E%3Cpath d='M0 1.5H120M0 31.5H120M1.5 0V30M61.5 30V60' stroke='%232e2a27' stroke-width='3'/%3E%3C/svg%3E");color:var(--paper);position:relative;overflow:hidden;padding-bottom:0}
+.wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:900px){.wall{opacity:.35}}
+.curb{position:absolute;left:0;right:0;bottom:0;height:clamp(22px,3.2vw,46px);background:linear-gradient(#57514c 0 5px,#3a3532 5px)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(48px,8vw,96px);line-height:.95}
-.hero h1 i{font-style:normal;color:var(--amb);display:block}
+.hero h1 i{font-style:normal;display:block;font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-weight:400;text-transform:none;color:var(--amb);font-size:1.25em;line-height:.95;text-shadow:5px 5px 0 var(--red),-1px -1px 0 #141414;transform:rotate(-3deg);transform-origin:left}
+.hero .copy p{text-shadow:0 1px 2px #000}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:#e6e1da}
 .hero .copy{padding-bottom:clamp(40px,6vw,88px)}
-.phead{background:var(--blk);color:var(--paper);border-bottom:10px solid var(--red)}
-.phead h1{font-size:clamp(40px,6vw,72px);margin:0}
+.phead{background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23211e1c'/%3E%3Cpath d='M0 1.5H120M0 31.5H120M1.5 0V30M61.5 30V60' stroke='%232e2a27' stroke-width='3'/%3E%3C/svg%3E");color:var(--paper);border-bottom:10px solid var(--red);position:relative;overflow:hidden}
+.phead h1{font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-weight:400;text-transform:none;font-size:clamp(46px,7vw,84px);margin:0;color:#F5F3F0;text-shadow:5px 5px 0 var(--red);transform:rotate(-2deg);transform-origin:left;position:relative}
+.phead::after{content:"FIERO '88";position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%) rotate(-8deg);font:clamp(60px,12vw,150px)/1 "Sedgwick Ave Display","Permanent Marker",cursive;color:rgba(232,163,61,.13);white-space:nowrap;pointer-events:none}
+.sugg{background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23211e1c'/%3E%3Cpath d='M0 1.5H120M0 31.5H120M1.5 0V30M61.5 30V60' stroke='%232e2a27' stroke-width='3'/%3E%3C/svg%3E")}
 .phead .note{color:var(--amb)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:3px;margin:0 10px 10px 0;font:700 16px Barlow,sans-serif;cursor:pointer}
 .btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
@@ -80,7 +85,7 @@ input:focus,textarea:focus{border-color:var(--red)}
 .tag{display:inline-block;padding:2px 8px;border-radius:2px;font:700 13px Barlow,sans-serif}
 .empty{grid-column:1/-1;padding:28px;text-align:center}
 /* suggestion */
-.sugg{background:var(--blk);color:var(--paper)}
+.sugg{color:var(--paper)}
 .sugg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .sugg .note{color:var(--amb)}
 .sugg form{background:var(--card);color:var(--ink);padding:26px;border-radius:3px;display:grid;gap:14px;transform:rotate(.4deg)}
@@ -149,6 +154,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <!-- HOME -->
 <div class="view" id="v-home">
  <header class="hero band">
+  <svg class="wall" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <g font-family="Sedgwick Ave Display,Permanent Marker,cursive">
+    <g transform="rotate(-6 860 300)" opacity=".5">
+     <text x="860" y="330" text-anchor="middle" font-size="290" fill="#B3261E" stroke="#E8A33D" stroke-width="12" paint-order="stroke">Fiero</text>
+     <path d="M640 340v46M700 350v26M820 344v58M905 348v34M1010 342v50M1080 346v22" stroke="#B3261E" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <text x="1210" y="110" font-size="76" fill="#E8A33D" opacity=".32" transform="rotate(7 1210 110)">'88</text>
+    <text x="1250" y="520" font-size="58" fill="#F5F3F0" opacity=".2" transform="rotate(-10 1250 520)">V6</text>
+    <text x="520" y="90" font-size="44" fill="#F5F3F0" opacity=".14" transform="rotate(-4 520 90)">25 yrs asleep</text>
+    <text x="300" y="80" font-size="42" fill="#E8A33D" opacity=".2" transform="rotate(-5 300 80)">PHX</text>
+   </g>
+   <path d="M1120 220l14 30 33 4-24 22 6 33-29-16-29 16 6-33-24-22 33-4z" fill="none" stroke="#E8A33D" stroke-width="5" opacity=".35"/>
+   <path d="M330 600q40-40 90-10t90-14" fill="none" stroke="#B3261E" stroke-width="10" stroke-linecap="round" opacity=".35"/><path d="M500 568l18 10-20 8" fill="none" stroke="#B3261E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+   <g fill="#E8A33D" opacity=".3"><circle cx="1180" cy="290" r="4"/><circle cx="1196" cy="300" r="2.5"/><circle cx="1166" cy="306" r="3"/><circle cx="400" cy="160" r="3.5"/><circle cx="414" cy="150" r="2"/><circle cx="388" cy="172" r="2.5"/></g>
+  </svg>
+  <div class="curb"></div>
   <div class="wrap">
    <div class="copy">
     <span class="note">Est. 1988</span>
@@ -156,27 +177,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <p>A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in a Phoenix garage. Find any build video below.</p>
     <a class="btn" href="#videos" id="jump">Search the videos</a><a class="btn alt" href="#sponsors">Partner with us</a>
    </div>
-   <svg class="car" viewBox="0 0 760 340" role="img" aria-label="Illustration of a red 1988 Fiero Formula, a low wedge shaped mid engine coupe with pop up headlights">
+   <svg class="car" viewBox="0 0 900 380" role="img" aria-label="Illustration of a red 1988 Pontiac Fiero Formula in side view: a low wedge shaped mid engine coupe with a rear spoiler and side air scoop">
     <defs>
-     <linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8392f"/><stop offset="1" stop-color="#8A1D17"/></linearGradient>
-     <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a33d"/><stop offset="1" stop-color="#1f1a17"/></linearGradient>
+     <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5493d"/><stop offset=".5" stop-color="#B3261E"/><stop offset="1" stop-color="#6a130e"/></linearGradient>
+     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7884"/><stop offset=".45" stop-color="#1c232b"/><stop offset="1" stop-color="#0a0d11"/></linearGradient>
+     <radialGradient id="rim" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".55" stop-color="#aeb2b6"/><stop offset="1" stop-color="#585c62"/></radialGradient>
+     <g id="wheel"><circle r="47" fill="#0f0f0f"/><circle r="43" fill="none" stroke="#262626" stroke-width="3"/><circle r="31" fill="url(#rim)"/><g fill="#34373c"><path id="sp" d="M-7 -27 L7 -27 L4 -11 L-4 -11Z"/><use href="#sp" transform="rotate(72)"/><use href="#sp" transform="rotate(144)"/><use href="#sp" transform="rotate(216)"/><use href="#sp" transform="rotate(288)"/></g><circle r="9" fill="#2a2a2a"/><circle r="3.5" fill="#a3a7ac"/></g>
     </defs>
-    <ellipse cx="370" cy="300" rx="310" ry="16" fill="#000" opacity=".45"/>
-    <path d="M95 252 L118 222 L210 204 L300 158 Q330 146 380 146 L470 150 Q500 152 520 166 L585 204 L640 212 Q660 216 660 236 L660 270 Q660 282 646 282 L110 282 Q92 282 92 268Z" fill="url(#bd)"/>
-    <path d="M300 160 Q330 150 380 150 L462 154 Q490 156 506 168 L548 200 L268 202Z" fill="url(#gl)"/>
-    <path d="M402 152 L412 200" stroke="#5e130f" stroke-width="7"/>
-    <path d="M520 166 L585 204 L640 212 Q650 214 654 222 L560 216Z" fill="#5e130f" opacity=".5"/>
-    <rect x="122" y="212" width="56" height="8" rx="2" fill="#141414" transform="rotate(-11 150 216)"/>
-    <path d="M92 260 L660 260" stroke="#141414" stroke-width="14"/>
-    <path d="M118 222 L210 204" stroke="#ff9d93" stroke-width="3" opacity=".7"/>
-    <rect x="96" y="236" width="34" height="8" rx="2" fill="#F5F3F0"/>
-    <rect x="626" y="228" width="30" height="10" rx="2" fill="#ff2a2a"/>
-    <path d="M440 222 L520 222" stroke="#141414" stroke-width="3" opacity=".5"/>
-    <text x="250" y="254" font-family="Oswald,sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#F5F3F0">FORMULA</text>
-    <circle cx="200" cy="280" r="38" fill="#0b0b0b"/><circle cx="200" cy="280" r="22" fill="#a9adb1"/><circle cx="200" cy="280" r="7" fill="#2a2a2a"/>
-    <circle cx="560" cy="280" r="38" fill="#0b0b0b"/><circle cx="560" cy="280" r="22" fill="#a9adb1"/><circle cx="560" cy="280" r="7" fill="#2a2a2a"/>
-    <text x="560" y="120" font-family="Permanent Marker,cursive" font-size="20" fill="#E8A33D" transform="rotate(-4 560 120)">pop up headlights</text>
-    <path d="M560 128 Q470 150 175 205" fill="none" stroke="#E8A33D" stroke-width="2" stroke-dasharray="5 5"/>
+    <ellipse cx="458" cy="347" rx="400" ry="13" fill="#000" opacity=".6"/>
+    <circle cx="235" cy="304" r="56" fill="#0b0b0b"/><circle cx="690" cy="304" r="56" fill="#0b0b0b"/>
+    <path d="M104 304 L178 304 A57 57 0 0 1 292 304 L633 304 A57 57 0 0 1 747 304 L812 304 Q824 304 825 292 L826 214 Q825 202 812 201 L706 197 Q694 196 686 190 L606 153 Q596 148 582 148 L446 150 Q432 150 424 156 L336 210 L100 252 Q86 255 84 268 L84 290 Q86 304 104 304 Z" fill="url(#paint)"/>
+    <path d="M760 188 L832 182 Q838 182 836 188 L832 193 L762 196 Z" fill="#8a1912"/><rect x="780" y="194" width="6" height="7" fill="#141414"/><rect x="818" y="191" width="6" height="10" fill="#141414"/>
+    <path d="M350 206 L430 162 Q436 158 446 158 L578 157 Q590 157 600 163 L664 194 Z" fill="url(#glass)"/>
+    <path d="M528 157 L541 157 L549 198 L535 199 Z" fill="#141414"/>
+    <path d="M382 198 L444 164 L474 163 L412 199 Z" fill="#fff" opacity=".13"/>
+    <path d="M96 262 L338 217" stroke="#ff9a90" stroke-width="2.5" opacity=".75"/>
+    <path d="M300 244 L824 234" stroke="#ff8f86" stroke-width="2" opacity=".45"/><path d="M300 248 L824 238" stroke="#5e110c" stroke-width="2" opacity=".6"/>
+    <path d="M118 251 L198 236 M122 257 L200 242" stroke="#5e110c" stroke-width="2"/>
+    <path d="M318 214 L314 300 M556 200 Q562 250 556 300" stroke="#5e110c" stroke-width="2.2" fill="none"/>
+    <rect x="522" y="222" width="22" height="5" rx="2" fill="#262626"/>
+    <path d="M352 210 Q356 197 371 197 L378 212 Z" fill="#141414"/>
+    <path d="M574 233 L624 227 Q630 227 630 233 L630 257 L578 261 Q571 261 571 255 Z" fill="#141414"/><path d="M582 240 L622 236 M582 248 L622 244 M582 255 L622 251" stroke="#3a3a3a" stroke-width="2"/>
+    <path d="M100 293 L180 293 M290 293 L635 293 M745 293 L822 293" stroke="#161616" stroke-width="20"/>
+    <rect x="86" y="268" width="16" height="7" rx="2" fill="#E8A33D"/><rect x="812" y="211" width="14" height="27" rx="2" fill="#ff2a1f"/><rect x="814" y="244" width="11" height="6" rx="1" fill="#E8A33D"/>
+    <text x="352" y="275" font-family="Oswald,sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#F5F3F0">FORMULA</text>
+    <use href="#wheel" x="235" y="298"/><use href="#wheel" x="690" y="298"/>
    </svg>
   </div>
  </header>

@@ -10,6 +10,17 @@
 <meta property="og:title" content="Project Fiero">
 <meta property="og:description" content="A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bdoggzz.github.io/project-fiero/">
+<meta property="og:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Project Fiero: a red 1988 Fiero Formula in front of a graffiti wall">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Project Fiero">
+<meta name="twitter:description" content="A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix.">
+<meta name="twitter:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg">
+<link rel="canonical" href="https://bdoggzz.github.io/project-fiero/">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M4 32 L28 8 L68 8 L68 32 Z' fill='%23B3261E'/%3E%3Crect x='40' y='14' width='22' height='6' fill='%23F5F3F0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Courier+Prime&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
@@ -18,6 +29,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--kraft:#1c1916;--card:#26221e;--ink:#F5F3F0;--mute:#cfc7bc;--edge:#3a332b;--mark:#ff6a5c}}
 :root[data-theme=dark]{color-scheme:dark;--kraft:#1c1916;--card:#26221e;--ink:#F5F3F0;--mute:#cfc7bc;--edge:#3a332b;--mark:#ff6a5c}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--kraft);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -43,7 +55,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 [hidden]{display:none!important}
 .hero{background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23211e1c'/%3E%3Cpath d='M0 1.5H120M0 31.5H120M1.5 0V30M61.5 30V60' stroke='%232e2a27' stroke-width='3'/%3E%3C/svg%3E");color:var(--paper);position:relative;overflow:hidden;padding-bottom:0}
 .wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media(max-width:900px){.wall{opacity:.35}}
+@media(max-width:900px){.wall{opacity:.5}}
 .curb{position:absolute;left:0;right:0;bottom:0;height:clamp(22px,3.2vw,46px);background:linear-gradient(#57514c 0 5px,#3a3532 5px)}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(48px,8vw,96px);line-height:.95}
@@ -68,7 +80,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .grid>.card:nth-child(odd){transform:rotate(-.4deg)}.grid>.card:nth-child(even){transform:rotate(.5deg)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:36px}
 /* videos */
-.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:20px 0 14px}
+.search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:20px 0 14px;align-items:end}
 input,textarea,select{font:16px Barlow,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--edge);border-radius:3px;padding:10px 14px;min-height:48px;width:100%}
 input:focus,textarea:focus{border-color:var(--red)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -91,7 +103,7 @@ input:focus,textarea:focus{border-color:var(--red)}
 .sugg form{background:var(--card);color:var(--ink);padding:26px;border-radius:3px;display:grid;gap:14px;transform:rotate(.4deg)}
 .sugg label{font-weight:700;font-size:15px;display:grid;gap:6px}
 textarea{min-height:120px;resize:vertical}
-#sstat{min-height:1.5em;margin:0;font-weight:600}
+
 #mine{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
 #mine li{background:#22201e;padding:10px 14px;font-size:15px;border-left:4px solid var(--amb)}
 /* story */
@@ -133,6 +145,48 @@ textarea{min-height:120px;resize:vertical}
 .follow b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:22px}
 footer{background:var(--blk);color:#cfcac4;font-size:15px;border-top:10px solid var(--red)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+
+/* mobile menu */
+.menu{display:none;min-height:44px;min-width:44px;padding:0 12px;background:transparent;border:2px solid #57514c;border-radius:3px;color:#F5F3F0;font:700 15px Barlow,sans-serif;cursor:pointer;align-items:center;gap:8px}
+.menu i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.links{display:flex;gap:6px 22px;flex-wrap:wrap}
+/* messages */
+.msg{margin:0;padding:12px 14px;border-radius:3px;font-weight:600;font-size:15px}
+.msg:empty{display:none}
+.msg.ok{background:#e3f1e3;color:#14451a;border-left:5px solid #2e7d32}
+.msg.err{background:#fde8e6;color:#7a1410;border-left:5px solid var(--red)}
+.msg.info{background:#fff4dc;color:#4a3305;border-left:5px solid var(--amb)}
+.field-err{border-color:var(--red)!important}
+.lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* empty state */
+.empty{grid-column:1/-1;padding:40px 24px;text-align:center;display:grid;justify-items:center;gap:10px}
+.empty b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:26px}
+.empty p{margin:0;max-width:44ch}
+/* 404 */
+.lost{text-align:center;display:grid;justify-items:center;gap:8px}
+.lost .big404{font:clamp(90px,20vw,200px)/1 "Sedgwick Ave Display","Permanent Marker",cursive;color:var(--amb);text-shadow:6px 6px 0 var(--red)}
+@media(max-width:760px){
+ .menu{display:inline-flex}
+ .links{display:none;position:absolute;left:0;right:0;top:100%;background:#141414;flex-direction:column;gap:0;padding:6px max(5vw,16px) 14px;border-bottom:4px solid var(--red)}
+ .links.open{display:flex}
+ nav a.l{padding:14px 0;font-size:17px;border-bottom:1px solid #2c2826}
+ nav a.l[aria-current=page]{border-bottom-color:#2c2826;color:var(--amb)}
+ nav .wrap{flex-wrap:nowrap;position:static}
+ .hero .copy{padding-top:0}
+ .hero h1{font-size:clamp(44px,13vw,64px)}
+ .wall .tg,.wall .big{display:none}
+ .logo span{font-size:19px;white-space:nowrap}
+ .logo svg{width:36px}
+ .curb{display:none}
+ .hero{padding-top:20px}
+ .hero .car{order:-1;background:linear-gradient(transparent 91%,#3a3532 91%,#3a3532 93%,#57514c 93%);margin:0 calc(-1*max(5vw,16px));width:calc(100% + 2*max(5vw,16px));max-width:none;padding:0 12px}
+ .hero .copy{padding-bottom:36px}
+ .phead::after{display:none}
+ .vid .meta{flex-wrap:wrap}
+ .zones div{flex-wrap:wrap}
+ .zones span:last-child{text-align:left}
+}
 @media(min-width:1400px){.vids{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(hover:none){.vid:hover .th{background:linear-gradient(120deg,var(--blk) 55%,var(--red) 55%)}}
 @media(max-width:900px){
@@ -147,7 +201,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <body>
 <nav><div class="wrap">
  <a class="logo" href="#home" aria-label="Project Fiero home"><svg width="44" height="24" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg><span>PROJECT <i>FIERO</i></span></a>
- <a class="l" href="#home">Videos</a><a class="l" href="#story">Story</a><a class="l" href="#build">Build</a><a class="l" href="#sponsors">Sponsors</a><a class="l" href="#contact">Contact</a>
+ <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><i></i>Menu</button>
+ <div class="links" id="links"><a class="l" href="#home">Videos</a><a class="l" href="#story">Story</a><a class="l" href="#build">Build</a><a class="l" href="#sponsors">Sponsors</a><a class="l" href="#suggest">Suggest</a><a class="l" href="#contact">Contact</a></div>
 </div></nav>
 
 <main>
@@ -156,14 +211,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
  <header class="hero band">
   <svg class="wall" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
    <g font-family="Sedgwick Ave Display,Permanent Marker,cursive">
-    <g transform="rotate(-6 860 300)" opacity=".5">
+    <g class="big" transform="rotate(-6 860 300)" opacity=".5">
      <text x="860" y="330" text-anchor="middle" font-size="290" fill="#B3261E" stroke="#E8A33D" stroke-width="12" paint-order="stroke">Fiero</text>
      <path d="M640 340v46M700 350v26M820 344v58M905 348v34M1010 342v50M1080 346v22" stroke="#B3261E" stroke-width="9" stroke-linecap="round"/>
     </g>
-    <text x="1210" y="110" font-size="76" fill="#E8A33D" opacity=".32" transform="rotate(7 1210 110)">'88</text>
-    <text x="1250" y="520" font-size="58" fill="#F5F3F0" opacity=".2" transform="rotate(-10 1250 520)">V6</text>
-    <text x="520" y="90" font-size="44" fill="#F5F3F0" opacity=".14" transform="rotate(-4 520 90)">25 yrs asleep</text>
-    <text x="300" y="80" font-size="42" fill="#E8A33D" opacity=".2" transform="rotate(-5 300 80)">PHX</text>
+    <text class="tg" x="1210" y="110" font-size="76" fill="#E8A33D" opacity=".32" transform="rotate(7 1210 110)">'88</text>
+    <text class="tg" x="1250" y="520" font-size="58" fill="#F5F3F0" opacity=".2" transform="rotate(-10 1250 520)">V6</text>
+    <text class="tg" x="520" y="90" font-size="44" fill="#F5F3F0" opacity=".14" transform="rotate(-4 520 90)">25 yrs asleep</text>
+    <text class="tg" x="300" y="80" font-size="42" fill="#E8A33D" opacity=".2" transform="rotate(-5 300 80)">PHX</text>
    </g>
    <path d="M1120 220l14 30 33 4-24 22 6 33-29-16-29 16 6-33-24-22 33-4z" fill="none" stroke="#E8A33D" stroke-width="5" opacity=".35"/>
    <path d="M330 600q40-40 90-10t90-14" fill="none" stroke="#B3261E" stroke-width="10" stroke-linecap="round" opacity=".35"/><path d="M500 568l18 10-20 8" fill="none" stroke="#B3261E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
@@ -211,7 +266,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
    <span class="note">Every episode so far</span>
    <h2>Find a video</h2>
    <div class="search">
-    <input id="q" type="search" placeholder="Search videos, like fuel, mounts or shifter" aria-label="Search videos" autocomplete="off">
+    <div><label class="lbl" for="q">Search videos by topic, like fuel, mounts or shifter</label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
     <div class="chips" id="plat" role="group" aria-label="Filter by platform"></div>
    </div>
    <p class="small" id="count" aria-live="polite"></p>
@@ -225,21 +280,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <span class="note">Suggestion box</span>
     <h2>What should happen next?</h2>
     <p style="color:#e6e1da">Ideas for the next video, tips on the build, parts leads or anything you would like to see. Every suggestion is read.</p>
-    <p class="small" style="color:#cfc7bc">Suggestions go only to Project Fiero and are not shown to other visitors.</p>
-    <ul id="mine" hidden></ul>
+    <p class="small" style="color:#cfc7bc">Suggestions are sent straight to the Project Fiero inbox at <a href="mailto:dossbray65@gmail.com" style="color:#F5F3F0">dossbray65@gmail.com</a> and are not shown to other visitors.</p>
    </div>
    <form id="sform" novalidate>
     <label for="stopic">Topic
      <select id="stopic"><option>Video idea</option><option>Build tip or advice</option><option>Parts lead</option><option>Website</option><option>Something else</option></select>
     </label>
     <label for="stext">Your suggestion
-     <textarea id="stext" maxlength="1000" placeholder="Type your idea here"></textarea>
+     <textarea id="stext" maxlength="1000" aria-describedby="scount"></textarea>
+     <span class="small" id="scount" style="font-weight:400">0 of 1000 characters</span>
     </label>
     <label for="sname">Name or handle (optional)
      <input id="sname" maxlength="60" autocomplete="nickname">
     </label>
+    <label for="semail">Your email, if you would like a reply (optional)
+     <input id="semail" type="email" maxlength="120" autocomplete="email" inputmode="email">
+    </label>
+    <div class="hp" aria-hidden="true"><label for="shp">Leave this empty</label><input id="shp" tabindex="-1" autocomplete="off"></div>
     <div><button class="btn" id="ssend" type="submit">Send suggestion</button></div>
-    <p id="sstat" aria-live="polite"></p>
+    <p id="sstat" class="msg" role="status" aria-live="polite"></p>
    </form>
   </div>
  </section>
@@ -291,7 +350,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
    <div class="card zones"><span class="note">Decal zones</span><div id="zones"></div><p class="small" style="margin:10px 0 0">Placement ideas only, worked out with each partner.</p></div>
    <div class="card"><span class="note">Coming on camera</span>
     <p>The next phase of the build puts parts and tools on camera, which is a good time to get involved.</p>
-    <p style="margin:0">To talk about partnering, send an email to <b>dossbray65@gmail.com</b>. A short sponsor kit and current numbers are available on request.</p>
+    <p style="margin:0">To talk about partnering, send an email to <a href="mailto:dossbray65@gmail.com?subject=Project%20Fiero%20partnership"><b>dossbray65@gmail.com</b></a>. A short sponsor kit and current numbers are available on request.</p>
    </div>
   </div>
  </div></section>
@@ -304,18 +363,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="contact">
    <div>
     <p style="max-width:52ch">Questions, advice, parts leads or partnership ideas are all welcome. Email is the best way to reach the project.</p>
-    <a class="btn" href="mailto:dossbray65@gmail.com">Email Project Fiero</a><button class="btn alt" id="copy" type="button">Copy email</button><span id="copied" aria-live="polite"></span>
+    <a class="btn" href="mailto:dossbray65@gmail.com">Email Project Fiero</a><button class="btn alt" id="copy" type="button">Copy email</button><p id="copied" class="msg" role="status" aria-live="polite" style="margin-top:8px"></p>
    </div>
-   <div class="bcard"><b>Brayden Dossey</b><p class="r">Builder, Project Fiero</p><p>dossbray65@gmail.com</p><p>Instagram, TikTok, YouTube: @project_fiero</p></div>
+   <div class="bcard"><b>Brayden Dossey</b><p class="r">Builder, Project Fiero</p><p><a href="mailto:dossbray65@gmail.com" style="color:#F5F3F0">dossbray65@gmail.com</a></p><p>Instagram, TikTok, YouTube: @project_fiero</p></div>
   </div>
   <h2 style="margin-top:56px">Follow along</h2>
   <div class="follow" id="chan"></div>
  </div></section>
 </div>
+<!-- NOT FOUND -->
+<div class="view" id="v-lost" hidden>
+ <section class="phead band"><div class="wrap lost"><span class="big404">404</span><h1 style="transform:none">Page not found</h1><p>That page took a wrong turn. It may have moved, or the link may have a typo.</p><a class="btn amb" href="#home">Back to the videos</a></div></section>
+</div>
 </main>
 
 <footer class="band" style="padding-top:28px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))">
- <div class="wrap"><span class="logo"><svg width="44" height="24" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg><span style="color:#F5F3F0">PROJECT <i>FIERO</i></span></span><span>A 1988 Fiero Formula build in Phoenix, Arizona</span><span>dossbray65@gmail.com</span></div>
+ <div class="wrap"><span class="logo"><svg width="44" height="24" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg><span style="color:#F5F3F0">PROJECT <i>FIERO</i></span></span><span>A 1988 Fiero Formula build in Phoenix, Arizona</span><a href="mailto:dossbray65@gmail.com" style="color:#F5F3F0">dossbray65@gmail.com</a></div>
 </footer>
 
 <script>
@@ -323,13 +386,20 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+/* menu */
+const menu=$('menu'),links=$('links');
+menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});
+
 /* pages */
-const pages=['home','story','build','sponsors','contact'];
+const pages=['home','story','build','sponsors','contact','lost'];
 const show=()=>{
  const h=location.hash.slice(1);
- const p=pages.includes(h)?h:(h==='videos'||h==='suggest')?'home':'home';
+ const p=(h===''||h==='home'||h==='videos'||h==='suggest')?'home':(pages.includes(h)&&h!=='lost')?h:'lost';
+ document.title=p==='lost'?'Page not found | Project Fiero':'Project Fiero';
+ links.classList.remove('open');menu.setAttribute('aria-expanded','false');
  for(const n of pages)$('v-'+n).hidden=n!==p;
- for(const a of document.querySelectorAll('nav a.l')){if(a.getAttribute('href')==='#'+p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ for(const a of document.querySelectorAll('nav a.l')){if(a.getAttribute('href')==='#'+(h==='suggest'?'suggest':p))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  if(h==='videos'||h==='suggest')$(h).scrollIntoView();else window.scrollTo(0,0);
 };
 addEventListener('hashchange',show);
@@ -365,7 +435,8 @@ const draw=()=>{
  const list=V.filter(v=>(plat==='All'||v[0]===plat)&&words.every(w=>(v[0]+' '+v[1]+' '+v[5]).toLowerCase().includes(w)));
  $('count').textContent=list.length+' of '+V.length+' videos';
  $('vids').innerHTML=list.length?list.map(([p,t,d,l,u])=>`<a class="card vid" href="${esc(u)}"><div class="th"><span>${esc(p)}</span><b>${esc(t)}</b></div><div class="meta"><span>${esc(d)}</span><em>${esc(l)} &nbsp;Watch</em></div></a>`).join('')
-  :`<div class="card empty"><p style="margin:0">No videos match that search yet. Try fuel, mounts or shifter, or send it as a video idea in the suggestion box below.</p></div>`;
+  :`<div class="card empty" role="status"><svg width="72" height="40" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg><b>No videos found</b><p>Nothing matches "${esc($('q').value.trim())}"${plat!=='All'?' on '+esc(plat):''} yet. Try fuel, mounts or shifter, or suggest it as a video idea.</p><div><button class="btn" type="button" id="clear">Clear search</button><a class="btn alt" href="#suggest">Suggest this video</a></div></div>`;
+ const c=$('clear');if(c)c.addEventListener('click',()=>{$('q').value='';plat='All';for(const x of $('plat').children)x.setAttribute('aria-pressed',x.dataset.p==='All');draw();$('q').focus()});
 };
 $('q').addEventListener('input',draw);
 draw();
@@ -377,62 +448,45 @@ $('steps').innerHTML=steps.map(([w,t,l])=>`<li${l?' class="later"':''}><em>${w}<
 /* sponsors */
 const offer=["Your decal on the car at Phoenix car shows and meets","Videos on YouTube showing your products being used on the build","Build updates on Instagram with your company tagged","A spot in the sponsor section of the @project_fiero profile","High quality photos you are welcome to use","A short report each month so you can follow along"];
 $('offer').innerHTML=offer.map(o=>`<li>${o}</li>`).join('');
-const zones=[["Rear quarter window","Partner logo 1"],["Lower door, behind front wheel","Partner logo 2"],["Rear bumper corner","Partner logo 3"],["Windshield top banner","PROJECT FIERO"]];
+const zones=[["Rear quarter window","Open for a partner"],["Lower door, behind front wheel","Open for a partner"],["Rear bumper corner","Open for a partner"],["Windshield top banner","Project Fiero"]];
 $('zones').innerHTML=zones.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');
 
 /* contact */
 const chans=[["YouTube","@project_fiero","https://www.youtube.com/channel/UCbBqU2iEzsyot6LBJco02_Q"],["TikTok","@project_fiero","https://www.tiktok.com/@project_fiero"],["Instagram","@project_fiero","https://www.instagram.com/project_fiero/"]];
 $('chan').innerHTML=chans.map(([n,h,u])=>`<a href="${u}"><b>${n}</b><span>${h}</span></a>`).join('');
-$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('dossbray65@gmail.com');$('copied').textContent='Copied'}catch(e){$('copied').textContent='dossbray65@gmail.com'}});
+$('copy').addEventListener('click',async()=>{const m=$('copied');try{await navigator.clipboard.writeText('dossbray65@gmail.com');m.className='msg ok';m.textContent='Email address copied.'}catch(e){m.className='msg err';m.textContent='Could not copy automatically. The address is dossbray65@gmail.com'}});
 
-/* suggestion box */
-let db=null,uid=null;
+/* suggestion box: sends to the Project Fiero inbox */
+const TO='dossbray65@gmail.com';
 const stat=$('sstat');
-const showMine=items=>{
- const ul=$('mine');
- if(!items.length){ul.hidden=true;return}
- ul.hidden=false;
- ul.innerHTML='<li style="border:0;background:none;padding:0"><b>Your suggestions so far</b></li>'+items.slice(-5).reverse().map(i=>`<li>${esc(i.topic)}: ${esc(i.text)}</li>`).join('');
-};
-const ready=(async()=>{
- try{
-  if(!window.claude?.use)return false;
-  const [d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
-  if(!d||!u)return false;
-  uid=await u.id(); if(!uid)return false;
-  db=d;
-  const snap=await db.doc('suggestions/'+uid).get();
-  if(snap.exists)showMine(snap.data().items||[]);
-  return true;
- }catch(e){return false}
-})();
+const say=(type,html)=>{stat.className='msg '+type;stat.innerHTML=html};
+$('stext').addEventListener('input',()=>{$('scount').textContent=$('stext').value.length+' of 1000 characters';$('stext').classList.remove('field-err')});
+const mailHref=(topic,text,name,from)=>'mailto:'+TO+'?subject='+encodeURIComponent('Project Fiero suggestion: '+topic)+'&body='+encodeURIComponent(text+(name?'\n\nFrom: '+name:'')+(from?'\nReply to: '+from:''));
 $('sform').addEventListener('submit',async e=>{
  e.preventDefault();
- const text=$('stext').value.trim();
- if(!text){stat.textContent='Please type a suggestion first.';$('stext').focus();return}
- $('ssend').disabled=true;stat.textContent='Sending...';
- const ok=await Promise.race([ready,new Promise(r=>setTimeout(()=>r(false),10000))]);
- if(!ok||!db){
-  const name=$('sname').value.trim();
-  const body=text+(name?'\n\nFrom: '+name:'');
-  const href='mailto:dossbray65@gmail.com?subject='+encodeURIComponent('Project Fiero suggestion: '+$('stopic').value)+'&body='+encodeURIComponent(body);
-  stat.innerHTML='Almost done. Tap below to send your suggestion by email to dossbray65@gmail.com.<br><a class="btn amb" style="margin-top:10px" id="smail"></a>';
-  const a=$('smail');a.href=href;a.textContent='Send by email';
-  $('ssend').disabled=false;return;
- }
+ const topic=$('stopic').value,text=$('stext').value.trim(),name=$('sname').value.trim(),from=$('semail').value.trim();
+ if($('shp').value)return;
+ if(!text){$('stext').classList.add('field-err');say('err','Please type your suggestion before sending.');$('stext').focus();return}
+ if(text.length<5){$('stext').classList.add('field-err');say('err','That suggestion is a little short. Please add a few more words.');$('stext').focus();return}
+ if(from&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)){$('semail').classList.add('field-err');say('err','That email address does not look right. Please check it, or leave it blank.');$('semail').focus();return}
+ $('semail').classList.remove('field-err');
+ const btn=$('ssend');btn.disabled=true;btn.textContent='Sending...';say('info','Sending your suggestion...');
+ let sent=false;
  try{
-  const ref=db.doc('suggestions/'+uid);
-  const snap=await ref.get();
-  const items=snap.exists?[...(snap.data().items||[])]:[];
-  items.push({topic:$('stopic').value,text,name:$('sname').value.trim(),at:new Date().toISOString()});
-  await ref.set({items:items.slice(-50)});
-  showMine(items);
-  $('stext').value='';
-  stat.textContent='Thank you! Your suggestion was sent.';
- }catch(err){
-  stat.textContent='Sorry, that did not send. Please try again, or email dossbray65@gmail.com.';
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),12000);
+  const r=await fetch('https://formsubmit.co/ajax/'+TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Project Fiero suggestion: '+topic,_template:'table',_captcha:'false',topic,suggestion:text,name:name||'Not given',reply_to:from||'Not given'}),signal:ctl.signal});
+  clearTimeout(t);
+  const j=await r.json().catch(()=>({}));
+  sent=r.ok&&String(j.success)!=='false';
+ }catch(err){sent=false}
+ btn.disabled=false;btn.textContent='Send suggestion';
+ if(sent){
+  say('ok','Thank you! Your suggestion was sent to Project Fiero.');
+  $('stext').value='';$('scount').textContent='0 of 1000 characters';
+ }else{
+  say('err','Sorry, your suggestion could not be sent from this page right now. You can still send it by email:<br><a class="btn amb" style="margin-top:10px" id="smail">Send by email instead</a>');
+  $('smail').href=mailHref(topic,text,name,from);
  }
- $('ssend').disabled=false;
 });
 
 show();

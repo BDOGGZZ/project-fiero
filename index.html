@@ -218,6 +218,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
  .specs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){.grid,.vids{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}nav a.l{font-size:14px}nav .wrap{gap:4px 16px}.search{grid-template-columns:minmax(0,1fr)}}
+/* hover effects */
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,background-color .18s,color .18s,padding .18s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);transform:translateX(-120%);transition:transform .5s}
+.btn::before{content:"";width:0;height:10px;margin-left:0;order:2;background:currentColor;clip-path:polygon(0 100%,40% 0,100% 0,100% 100%);transition:width .18s,margin .18s}
+.btn:not(:disabled):is(:hover,:focus-visible){transform:translate(-3px,-3px) rotate(-1deg);box-shadow:5px 5px 0 var(--amb)}
+.btn:not(:disabled):is(:hover,:focus-visible)::after{transform:translateX(120%)}
+.btn:not(:disabled):is(:hover,:focus-visible)::before{width:18px;margin-left:10px}
+.btn.alt:not(:disabled):is(:hover,:focus-visible){background:var(--red);color:#fff;box-shadow:inset 0 0 0 2px var(--red),5px 5px 0 var(--amb)}
+.btn.amb:not(:disabled):is(:hover,:focus-visible){box-shadow:5px 5px 0 var(--red)}
+.btn:not(:disabled):active{transform:translate(1px,1px);box-shadow:0 0 0 var(--amb);transition-duration:.05s}
+.chips button{transition:transform .15s,background-color .15s,box-shadow .15s}
+.chips button:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:3px 3px 0 var(--red)}
+.chips button[aria-pressed=false]:is(:hover,:focus-visible){background:var(--amb);color:var(--blk);border-color:var(--blk)}
+nav a.l{background:linear-gradient(var(--amb),var(--amb)) left bottom/0 3px no-repeat;transition:background-size .2s,color .2s}
+nav a.l:is(:hover,:focus-visible){background-size:100% 3px}
+.menu{transition:border-color .15s,color .15s}.menu:hover{border-color:var(--amb);color:var(--amb)}
+.vid{transition:transform .2s,box-shadow .2s}
+.vid:is(:hover,:focus-visible){transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red)}
+.vid .meta em{transition:letter-spacing .2s}.vid:is(:hover,:focus-visible) .meta em{letter-spacing:.06em}
+.follow a{transition:transform .18s,background-color .18s,color .18s,box-shadow .18s}
+.follow a:is(:hover,:focus-visible){background:var(--red);color:#fff;transform:translateX(6px);box-shadow:-6px 0 0 var(--amb)}
+.ph{transition:transform .2s,box-shadow .2s}
+.ph:is(:hover,:focus-visible){transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:6px 6px 0 var(--red)}
+.lbn,.lbx{transition:background-color .15s,transform .15s}.lbn:hover{background:var(--red);transform:scale(1.08)}.lbx:hover{background:var(--amb);color:var(--blk)}
+@media(hover:none){.btn:hover,.chips button:hover,.vid:hover,.follow a:hover,.ph:hover{transform:none;box-shadow:none}.btn:hover::before{width:0;margin-left:0}.btn:hover::after{transform:translateX(-120%)}.btn.alt:hover{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}}
+@media(prefers-reduced-motion:reduce){.btn,.btn::after,.btn::before,.chips button,.vid,.follow a,.ph,nav a.l{transition:none}.btn:hover,.btn:focus-visible,.vid:hover,.ph:hover,.chips button:hover,.follow a:hover{transform:none}.btn::after{display:none}}
 </style>
 </head>
 <body>
@@ -251,7 +277,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
    <div class="copy">
     <span class="note">Est. 1988</span>
     <h1>Project <i>Fiero</i></h1>
-    <p>A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in a Phoenix garage. Find any build video below.</p>
+    <p>A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix, Arizona. Find any build video below.</p>
     <a class="btn" href="#videos" id="jump">Search the videos</a><a class="btn alt" href="#sponsors">Partner with us</a>
    </div>
    <svg class="car" viewBox="0 0 900 380" role="img" aria-label="Illustration of a red 1988 Pontiac Fiero Formula in side view: a low wedge shaped mid engine coupe with a rear spoiler and side air scoop">

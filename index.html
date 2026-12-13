@@ -108,6 +108,13 @@ textarea{min-height:120px;resize:vertical}
 #mine li{background:#22201e;padding:10px 14px;font-size:15px;border-left:4px solid var(--amb)}
 /* story */
 .specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ink)}
+.sh{font:600 clamp(24px,3vw,32px)/1.1 Oswald,sans-serif;text-transform:uppercase;margin:40px 0 12px}
+.sheet{margin:0 0 28px;border-top:4px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+.sheet div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--edge)}
+.sheet dt{font:700 13px "Courier Prime",monospace;text-transform:uppercase;color:var(--mark);padding-top:3px}
+.sheet dd{margin:0}
+.sheet em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+@media(max-width:700px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet div{grid-template-columns:120px minmax(0,1fr)}}
 .specs div{padding:18px 16px 0 0}
 .specs strong{display:block;font-family:Oswald,sans-serif;font-size:clamp(26px,3.4vw,40px);color:var(--mark);line-height:1.1;text-transform:uppercase}
 .specs span{font-size:15px;color:var(--mute)}
@@ -328,10 +335,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
    <div><strong>25 yrs</strong><span>Time the car sat before the build</span></div>
   </div>
   <div class="story">
-   <div><p>Project Fiero is Brayden Dossey's restoration of a 1988 Pontiac Fiero Formula in a garage in Phoenix, Arizona. The car sat for 25 years, and the goal is to make it reliable and get it back on the road.</p></div>
+   <div><p>Project Fiero is Brayden Dossey's restoration of a 1988 Pontiac Fiero Formula in Phoenix, Arizona. The car sat in a side yard for 25 years, and the goal is to make it reliable and get it back on the road.</p></div>
    <div><p>The whole build is shared as it happens, the wins and the setbacks. Advice from the Fiero community and help from partners has made a real difference, and it is always appreciated.</p></div>
   </div>
-  <a class="btn" href="#home">Watch the videos</a>
+  <h2 class="sh">Spec sheet</h2>
+  <dl class="sheet"><div><dt>Year and model</dt><dd>1988 Pontiac Fiero Formula</dd></div><div><dt>Engine</dt><dd>Original 2.8L V6 with multiport fuel injection</dd></div><div><dt>Transmission</dt><dd>5 speed manual</dd></div><div><dt>Paint</dt><dd>Original red</dd></div><div><dt>Interior</dt><dd>Tan</dd></div><div><dt>Odometer</dt><dd>About 120,365 miles</dd></div><div><dt>Where it sat</dt><dd>A side yard, for 25 years</dd></div><div><dt>Wheels</dt><dd>A temporary set for now</dd></div></dl>
+  <h2 class="sh">Parts from partners</h2>
+  <dl class="sheet"><div><dt>West Coast Fiero</dt><dd>Engine and transmission mounts <em>New engine mounts are installed</em></dd></div><div><dt>Centerforce</dt><dd>Clutch</dd></div><div><dt>California Push Pull</dt><dd>Shifter cables</dd></div></dl>
+  <a class="btn" href="#photos">See the photos</a><a class="btn alt" href="#home">Watch the videos</a>
  </div></section>
 </div>
 
@@ -486,7 +497,7 @@ $('q').addEventListener('input',draw);
 draw();
 
 /* build */
-const steps=[["Now","Getting the engine running after 25 years"],["Coming next","Engine and transmission mount install, with before and after footage"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
+const steps=[["Done","New engine mounts installed"],["Now","Getting the engine running after 25 years"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
 $('steps').innerHTML=steps.map(([w,t,l])=>`<li${l?' class="later"':''}><em>${w}</em><span>${t}</span></li>`).join('');
 
 /* sponsors */

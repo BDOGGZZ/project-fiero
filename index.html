@@ -341,7 +341,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <h2 class="sh">Spec sheet</h2>
   <dl class="sheet"><div><dt>Year and model</dt><dd>1988 Pontiac Fiero Formula</dd></div><div><dt>Engine</dt><dd>Original 2.8L V6 with multiport fuel injection</dd></div><div><dt>Transmission</dt><dd>5 speed manual</dd></div><div><dt>Paint</dt><dd>Original red</dd></div><div><dt>Interior</dt><dd>Tan</dd></div><div><dt>Odometer</dt><dd>About 120,365 miles</dd></div><div><dt>Where it sat</dt><dd>A side yard, for 25 years</dd></div><div><dt>Wheels</dt><dd>A temporary set for now</dd></div></dl>
   <h2 class="sh">Parts from partners</h2>
-  <dl class="sheet"><div><dt>West Coast Fiero</dt><dd>Engine and transmission mounts <em>New engine mounts are installed</em></dd></div><div><dt>Centerforce</dt><dd>Clutch</dd></div><div><dt>California Push Pull</dt><dd>Shifter cables</dd></div></dl>
+  <dl class="sheet"><div><dt>West Coast Fiero</dt><dd>Engine and transmission mounts <em>Both mounts are installed</em></dd></div><div><dt>Centerforce</dt><dd>Clutch</dd></div><div><dt>California Push Pull</dt><dd>Shifter cables</dd></div></dl>
   <a class="btn" href="#photos">See the photos</a><a class="btn alt" href="#home">Watch the videos</a>
  </div></section>
 </div>
@@ -497,7 +497,7 @@ $('q').addEventListener('input',draw);
 draw();
 
 /* build */
-const steps=[["Done","New engine mounts installed"],["Now","Getting the engine running after 25 years"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
+const steps=[["Done","New engine and transmission mounts installed"],["Now","Getting the engine running after 25 years"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
 $('steps').innerHTML=steps.map(([w,t,l])=>`<li${l?' class="later"':''}><em>${w}</em><span>${t}</span></li>`).join('');
 
 /* sponsors */

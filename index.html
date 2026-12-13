@@ -164,6 +164,19 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .empty b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:26px}
 .empty p{margin:0;max-width:44ch}
 /* 404 */
+.gal{columns:3 300px;column-gap:14px}
+.ph{display:block;width:100%;margin:0 0 14px;padding:0;border:0;background:var(--blk);border-radius:2px;overflow:hidden;cursor:zoom-in;position:relative;break-inside:avoid}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.ph:hover img,.ph:focus-visible img{transform:scale(1.04)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;font:600 14px Barlow,sans-serif;text-align:left}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:flex;align-items:center;justify-content:center;gap:8px;padding:56px 8px 16px}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(1200px,100%);flex:1;display:grid;gap:10px;justify-items:center}
+.lb img{max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);object-fit:contain}
+.lb figcaption{color:#F5F3F0;font:600 16px Barlow,sans-serif;text-align:center}
+.lbn{flex:none;width:48px;height:64px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:36px;border-radius:3px;cursor:pointer}
+.lbx{position:absolute;top:10px;right:12px;min-height:44px;padding:0 16px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;border-radius:3px;cursor:pointer}
+@media(max-width:600px){.lbn{position:absolute;bottom:16px}#lbp{left:16px}#lbn{right:16px}.lb{padding-bottom:96px}.lb img{max-height:calc(100dvh - 200px)}}
 .lost{text-align:center;display:grid;justify-items:center;gap:8px}
 .lost .big404{font:clamp(90px,20vw,200px)/1 "Sedgwick Ave Display","Permanent Marker",cursive;color:var(--amb);text-shadow:6px 6px 0 var(--red)}
 @media(max-width:760px){
@@ -202,7 +215,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <nav><div class="wrap">
  <a class="logo" href="#home" aria-label="Project Fiero home"><svg width="44" height="24" viewBox="0 0 72 40" aria-hidden="true"><path d="M4 32 L28 8 L68 8 L68 32 Z" fill="#B3261E"/><rect x="40" y="14" width="22" height="6" fill="#F5F3F0"/></svg><span>PROJECT <i>FIERO</i></span></a>
  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><i></i>Menu</button>
- <div class="links" id="links"><a class="l" href="#home">Videos</a><a class="l" href="#story">Story</a><a class="l" href="#build">Build</a><a class="l" href="#sponsors">Sponsors</a><a class="l" href="#suggest">Suggest</a><a class="l" href="#contact">Contact</a></div>
+ <div class="links" id="links"><a class="l" href="#home">Videos</a><a class="l" href="#story">Story</a><a class="l" href="#photos">Photos</a><a class="l" href="#build">Build</a><a class="l" href="#sponsors">Sponsors</a><a class="l" href="#suggest">Suggest</a><a class="l" href="#contact">Contact</a></div>
 </div></nav>
 
 <main>
@@ -322,6 +335,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
  </div></section>
 </div>
 
+<!-- PHOTOS -->
+<div class="view" id="v-photos" hidden>
+ <header class="phead band"><div class="wrap"><span class="note">From the driveway</span><h1>Photos</h1></div></header>
+ <section class="band"><div class="wrap">
+  <p style="max-width:62ch;margin-top:0">A look at the car as it is right now. Tap any photo to see it bigger.</p>
+  <div class="gal" id="gal"><button class="ph" type="button" data-i="0" style="aspect-ratio:4/3"><img src="photos/01-curbside-t.jpg" alt="The Formula at the curb, up on blocks" width="640" height="480" loading="lazy" decoding="async"><span>The Formula at the curb, up on blocks</span></button><button class="ph" type="button" data-i="1" style="aspect-ratio:1/1"><img src="photos/02-sizing-it-up-t.jpg" alt="Sizing it up with every hatch open" width="640" height="640" loading="lazy" decoding="async"><span>Sizing it up with every hatch open</span></button><button class="ph" type="button" data-i="2" style="aspect-ratio:1/1"><img src="photos/03-heads-in-t.jpg" alt="Heads in the engine bay" width="640" height="640" loading="lazy" decoding="async"><span>Heads in the engine bay</span></button><button class="ph" type="button" data-i="3" style="aspect-ratio:1/1"><img src="photos/04-low-angle-t.jpg" alt="Down low by the rear wheel" width="640" height="640" loading="lazy" decoding="async"><span>Down low by the rear wheel</span></button><button class="ph" type="button" data-i="4" style="aspect-ratio:4/3"><img src="photos/05-engine-bay-t.jpg" alt="The 2.8L V6 behind the seats" width="640" height="480" loading="lazy" decoding="async"><span>The 2.8L V6 behind the seats</span></button><button class="ph" type="button" data-i="5" style="aspect-ratio:1/1"><img src="photos/06-fiero-cover-t.jpg" alt="The Fiero plenum cover" width="640" height="640" loading="lazy" decoding="async"><span>The Fiero plenum cover</span></button><button class="ph" type="button" data-i="6" style="aspect-ratio:1/1"><img src="photos/07-interior-t.jpg" alt="The tan interior" width="640" height="640" loading="lazy" decoding="async"><span>The tan interior</span></button><button class="ph" type="button" data-i="7" style="aspect-ratio:4/3"><img src="photos/08-the-wheel-t.jpg" alt="Behind the wheel" width="640" height="480" loading="lazy" decoding="async"><span>Behind the wheel</span></button><button class="ph" type="button" data-i="8" style="aspect-ratio:3/4"><img src="photos/09-odometer-t.jpg" alt="The odometer" width="480" height="640" loading="lazy" decoding="async"><span>The odometer</span></button><button class="ph" type="button" data-i="9" style="aspect-ratio:4/3"><img src="photos/10-pontiac-t.jpg" alt="PONTIAC on the rear panel" width="640" height="480" loading="lazy" decoding="async"><span>PONTIAC on the rear panel</span></button><button class="ph" type="button" data-i="10" style="aspect-ratio:3/4"><img src="photos/11-front-trunk-t.jpg" alt="Under the front hood" width="480" height="640" loading="lazy" decoding="async"><span>Under the front hood</span></button><button class="ph" type="button" data-i="11" style="aspect-ratio:4/3"><img src="photos/12-hood-up-t.jpg" alt="Hood up in the evening sun" width="640" height="480" loading="lazy" decoding="async"><span>Hood up in the evening sun</span></button><button class="ph" type="button" data-i="12" style="aspect-ratio:4/3"><img src="photos/13-formula-t.jpg" alt="The FORMULA badge" width="640" height="480" loading="lazy" decoding="async"><span>The FORMULA badge</span></button><button class="ph" type="button" data-i="13" style="aspect-ratio:1/1"><img src="photos/14-side-view-t.jpg" alt="Side view with the cones out" width="640" height="640" loading="lazy" decoding="async"><span>Side view with the cones out</span></button></div>
+ </div></section>
+ <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" type="button" id="lbx" aria-label="Close">Close</button><button class="lbn" type="button" id="lbp" aria-label="Previous photo">&lsaquo;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="lbn" type="button" id="lbn" aria-label="Next photo">&rsaquo;</button></div>
+</div>
+
 <!-- BUILD -->
 <div class="view" id="v-build" hidden>
  <header class="phead band"><div class="wrap"><span class="note">Where it stands</span><h1>The build</h1></div></header>
@@ -402,7 +425,7 @@ menu.addEventListener('click',()=>{const o=links.classList.toggle('open');menu.s
 addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.focus()}});
 
 /* pages */
-const pages=['home','story','build','sponsors','contact','lost'];
+const pages=['home','story','photos','build','sponsors','contact','lost'];
 const show=()=>{
  const h=location.hash.slice(1);
  const p=(h===''||h==='home'||h==='videos'||h==='suggest')?'home':(pages.includes(h)&&h!=='lost')?h:'lost';
@@ -413,6 +436,17 @@ const show=()=>{
  if(h==='videos'||h==='suggest')$(h).scrollIntoView();else window.scrollTo(0,0);
 };
 addEventListener('hashchange',show);
+/* photos */
+const PH=[...document.querySelectorAll('#gal .ph')];let pi=0,lastF=null;
+const lbShow=i=>{pi=(i+PH.length)%PH.length;const im=PH[pi].querySelector('img');$('lbi').src=im.src.replace('-t.jpg','.jpg');$('lbi').alt=im.alt;$('lbc').textContent=im.alt+'  ('+(pi+1)+' of '+PH.length+')'};
+const lbClose=()=>{$('lb').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()};
+PH.forEach((b,i)=>b.addEventListener('click',()=>{lastF=b;lbShow(i);$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus()}));
+$('lbx').onclick=lbClose;$('lbp').onclick=()=>lbShow(pi-1);$('lbn').onclick=()=>lbShow(pi+1);
+$('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(pi-1);if(e.key==='ArrowRight')lbShow(pi+1)});
+let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(pi+(d<0?1:-1));tx=null});
+addEventListener('hashchange',()=>{if(!$('lb').hidden)lbClose()});
+
 
 /* videos */
 const V=[

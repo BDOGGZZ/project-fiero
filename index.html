@@ -108,6 +108,8 @@ textarea{min-height:120px;resize:vertical}
 #mine li{background:#22201e;padding:10px 14px;font-size:15px;border-left:4px solid var(--amb)}
 /* story */
 .specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ink)}
+.soon{margin:0 0 18px;padding:12px 16px;background:var(--card);border:1px solid var(--edge);border-left:6px solid var(--amb);max-width:70ch}
+.soon a{color:var(--mark)}
 .sh{font:600 clamp(24px,3vw,32px)/1.1 Oswald,sans-serif;text-transform:uppercase;margin:40px 0 12px}
 .sheet{margin:0 0 28px;border-top:4px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
 .sheet div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--edge)}
@@ -285,6 +287,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div class="wrap">
    <span class="note">Every episode so far</span>
    <h2>Find a video</h2>
+   <p class="soon" role="status"><b>New update video in progress.</b> Follow <a href="https://www.youtube.com/channel/UCbBqU2iEzsyot6LBJco02_Q">YouTube</a> or <a href="https://www.instagram.com/project_fiero/">Instagram</a> to catch it when it drops.</p>
    <div class="search">
     <div><label class="lbl" for="q">Search videos by topic, like fuel, mounts or shifter</label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
     <div class="chips" id="plat" role="group" aria-label="Filter by platform"></div>
@@ -497,7 +500,7 @@ $('q').addEventListener('input',draw);
 draw();
 
 /* build */
-const steps=[["Done","New engine and transmission mounts installed"],["Now","Getting the engine running after 25 years"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
+const steps=[["Done","New engine and transmission mounts installed"],["Now","Getting the engine running after 25 years"],["Now","New update video in progress"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
 $('steps').innerHTML=steps.map(([w,t,l])=>`<li${l?' class="later"':''}><em>${w}</em><span>${t}</span></li>`).join('');
 
 /* sponsors */

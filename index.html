@@ -136,6 +136,42 @@ textarea{min-height:120px;resize:vertical}
 .now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,56px);align-items:start}
 .now .big{background:var(--red);color:#fff;padding:28px;border-radius:3px}
 .now .big b{display:block;font-family:Oswald,sans-serif;text-transform:uppercase;font-size:clamp(30px,3.6vw,44px);line-height:1.05}
+.prog{background:var(--blk);color:var(--paper);padding:clamp(20px,3vw,32px);border-radius:3px;border-left:8px solid var(--red)}
+.prog-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;margin-bottom:20px}
+.prog-top .small{color:var(--amb);display:block}
+.prog-top b{font:600 clamp(26px,3.4vw,40px)/1.1 Oswald,sans-serif;text-transform:uppercase}
+.prog-goal{text-align:right}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;height:22px}
+.bar i{background:#3a3532;border-radius:2px;transform-origin:left}
+.bar i.done{background:var(--red);animation:fill .6s ease-out both}
+.bar i.done:nth-child(2){animation-delay:.15s}.bar i.done:nth-child(3){animation-delay:.3s}
+.bar i.cur{background:repeating-linear-gradient(-45deg,var(--amb) 0 10px,#c98a2c 10px 20px);background-size:28px 28px;animation:stripes 1s linear infinite}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes stripes{to{background-position:28px 0}}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 10px;position:relative}
+.track li{position:relative;padding-top:34px}
+.track li::before{content:"";position:absolute;top:10px;left:0;right:-10px;height:4px;background:var(--edge)}
+.track li:last-child::before{right:50%}
+.track li.done::before{background:var(--red)}
+.track .dot{position:absolute;top:2px;left:0;width:20px;height:20px;border-radius:50%;background:var(--kraft);border:4px solid var(--edge);z-index:1}
+.track li.done .dot{background:var(--red);border-color:var(--red)}
+.track li.done .dot::after{content:"";position:absolute;left:3px;top:0;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.track li.cur .dot{background:var(--amb);border-color:var(--blk);animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,163,61,.7)}100%{box-shadow:0 0 0 14px rgba(232,163,61,0)}}
+.track em{display:block;font:700 13px "Courier Prime",monospace;color:var(--mark);text-transform:uppercase}
+.track li.later em,.track li.next em{color:var(--mute)}
+.track b{display:block;font:600 18px/1.15 Oswald,sans-serif;text-transform:uppercase;margin:4px 0}
+.track li.cur b{color:var(--mark)}
+.track .d{font-size:14px;color:var(--mute);display:block}
+.track li.later{opacity:.75}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.log{list-style:none;margin:0;padding:0;border-top:4px solid var(--ink)}
+.log li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--edge)}
+.log em{font:700 13px "Courier Prime",monospace;color:var(--mark);font-style:normal;text-transform:uppercase}
+.log a{font-weight:700;color:var(--mark)}
+@media(max-width:900px){.track{grid-template-columns:minmax(0,1fr);gap:0}.track li{padding:0 0 22px 36px}.track li::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.track li:last-child::before{display:none}.track .dot{top:0}.prog-goal{text-align:left}}
+@media(max-width:600px){.log li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.log em{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.bar i,.track .dot{animation:none!important}}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .steps li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;background:var(--blk);color:var(--paper);padding:16px 20px;align-items:baseline}
 .steps em{font-style:normal;font-family:"Courier Prime",monospace;font-size:14px;color:var(--amb)}
@@ -400,11 +436,15 @@ nav a.l:is(:hover,:focus-visible){background-size:100% 3px}
 <div class="view" id="v-build" hidden>
  <header class="phead band"><div class="wrap"><span class="note">Where it stands</span><h1>The build</h1></div></header>
  <section class="band"><div class="wrap">
-  <div class="now">
-   <div class="big"><span class="small" style="color:#ffe1d0">Current goal</span><b>Get the engine running</b></div>
-   <ol class="steps" id="steps"></ol>
+  <div class="prog">
+   <div class="prog-top"><div><span class="small">Build progress</span><b id="pcount"></b></div><div class="prog-goal"><span class="small">Current goal</span><b>Get the engine running</b></div></div>
+   <div class="bar" id="bar" role="img"></div>
   </div>
-  <p class="small" style="margin-top:18px">Later stages are the general plan and may change as the car reveals its surprises.</p>
+  <h2 class="sh">Milestones</h2>
+  <ol class="track" id="track"></ol>
+  <p class="small" style="margin-top:14px">Later stages are the general plan and may change as the car reveals its surprises.</p>
+  <h2 class="sh">Build log</h2>
+  <ol class="log" id="log"></ol>
  </div></section>
 </div>
 
@@ -542,8 +582,15 @@ $('more').addEventListener('click',()=>{const n=shown;shown+=STEP;draw();const a
 draw();
 
 /* build */
-const steps=[["Done","New engine and transmission mounts installed"],["Now","Getting the engine running after 25 years"],["Now","New update video in progress"],["Coming next","Clutch install, shared on Instagram and YouTube"],["Later","Brakes, suspension and shifter cables",1],["Later","Paint and finish with a local shop",1]];
-$('steps').innerHTML=steps.map(([w,t,l])=>`<li${l?' class="later"':''}><em>${w}</em><span>${t}</span></li>`).join('');
+const MS=[["done","Nov 5","Fuel sending unit pulled","The 25 year old unit came out crusted"],["done","Nov 5","First power in 25 years","Fan, a headlight and speakers work"],["done","Dec","Mounts installed","New engine and transmission mounts from West Coast Fiero"],["cur","Now","Engine running","The first start in 25 years"],["next","Next","Clutch install","Clutch from Centerforce"],["later","Later","Shifter cables, brakes and suspension","Shifter cables from California Push Pull"],["later","Later","Paint and finish","With help from a local shop"]];
+const LOG=[["In progress","New update video",""],["Dec 2026","Both mounts are installed",""],["Dec 3, 2026","Working on the engine mounts","https://www.instagram.com/reel/DgeW_cahmsi/"],["Nov 24, 2026","West Coast Fiero mounts and stickers arrived","https://www.instagram.com/reel/DgG82tjBmyO/"],["Nov 5, 2026","Power to the car for the first time: the fan, a headlight and the speakers work","https://www.instagram.com/reel/DfYKRaxINUI/"],["Nov 5, 2026","Fuel sending unit pulled out. It was crusted and needs replacing","https://www.youtube.com/watch?v=APNWeX2Ub34"]];
+{const done=MS.filter(m=>m[0]==='done').length;
+$('pcount').textContent=done+' of '+MS.length+' milestones done';
+$('bar').setAttribute('aria-label',done+' of '+MS.length+' milestones done, now working on: '+MS.find(m=>m[0]==='cur')[2]);
+$('bar').innerHTML=MS.map(m=>`<i class="${m[0]}"></i>`).join('');
+const lab={done:'Done',cur:'Working on it',next:'Up next',later:'Later'};
+$('track').innerHTML=MS.map(([st,w,t,d])=>`<li class="${st}"><span class="dot" aria-hidden="true"></span><em>${w} <span class="vh">${lab[st]}</span></em><b>${t}</b><span class="d">${d}</span></li>`).join('');
+$('log').innerHTML=LOG.map(([w,t,u])=>`<li><em>${w}</em><span>${t}</span>${u?`<a href="${u}">Watch</a>`:''}</li>`).join('');}
 
 /* sponsors */
 const offer=["Your decal on the car at Phoenix car shows and meets","Videos on YouTube showing your products being used on the build","Build updates on Instagram with your company tagged","A spot in the sponsor section of the @project_fiero profile","High quality photos you are welcome to use","A short report each month so you can follow along"];

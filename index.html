@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Project Fiero</title>
-<meta name="claude:search" content="A multi page website for Project Fiero, a build of a 1988 Pontiac Fiero Formula that sat for 25 years. The home page has a searchable list of the build videos from YouTube, TikTok and Instagram and a suggestion box; other pages cover the story, the build, sponsors and contact. Styled like a garage workbench with a graffiti wall: spray painted tags on dark brick, taped paper cards on kraft, red, black and amber.">
+<meta name="claude:search" content="A multi page website for Project Fiero, a build of a 1988 Pontiac Fiero Formula that sat for 25 years. The home page has a searchable list of the build videos from YouTube, TikTok and Instagram and a suggestion box; other pages cover the story, the build, sponsors and contact. Styled with a dark garage look and real photos of the car.">
 <meta name="description" content="Project Fiero: a 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix, Arizona. Watch the build videos, meet the sponsors and send a suggestion.">
 <meta name="theme-color" content="#141414">
 <meta property="og:title" content="Project Fiero">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Project Fiero: a red 1988 Fiero Formula in front of a graffiti wall">
+<meta property="og:image:alt" content="Project Fiero: a red 1988 Fiero Formula parked on the street">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Project Fiero">
 <meta name="twitter:description" content="A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix.">
@@ -23,7 +23,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 40'%3E%3Cpath d='M4 32 L28 8 L68 8 L68 32 Z' fill='%23B3261E'/%3E%3Crect x='40' y='14' width='22' height='6' fill='%23F5F3F0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600;700&family=Permanent+Marker&family=Courier+Prime&family=Sedgwick+Ave+Display&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Barlow:wght@400;600;700&family=Courier+Prime&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--red:#B3261E;--redd:#8A1D17;--blk:#141414;--amb:#E8A33D;--paper:#F5F3F0;--kraft:#ECE4D6;--card:#FFFDF7;--ink:#141414;--mute:#3F3A34;--edge:#D6CBB8;--mark:#B3261E}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--kraft:#1c1916;--card:#26221e;--ink:#F5F3F0;--mute:#cfc7bc;--edge:#3a332b;--mark:#ff6a5c}}
@@ -41,7 +41,7 @@ a{color:inherit}
 img,svg{max-width:100%}
 .band{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-.note{font-family:"Permanent Marker",cursive;color:var(--mark);font-size:20px;display:inline-block;transform:rotate(-1.5deg);margin-bottom:6px}
+.note{font:700 13px/1.2 Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mark);display:block;margin-bottom:10px}
 .small{font-family:"Courier Prime",monospace;font-size:14px;color:var(--mute)}
 nav{position:sticky;top:0;z-index:5;background:var(--blk);color:var(--paper);padding:env(safe-area-inset-top,0px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
 nav .wrap{display:flex;align-items:center;gap:6px 22px;min-height:62px;flex-wrap:wrap}
@@ -53,31 +53,25 @@ nav a.l:hover{color:var(--amb)}
 nav a.l[aria-current=page]{color:#fff;border-bottom-color:var(--red)}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
 [hidden]{display:none!important}
-.hero{background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23211e1c'/%3E%3Cpath d='M0 1.5H120M0 31.5H120M1.5 0V30M61.5 30V60' stroke='%232e2a27' stroke-width='3'/%3E%3C/svg%3E");color:var(--paper);position:relative;overflow:hidden;padding-bottom:0}
-.wall{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-@media(max-width:900px){.wall{opacity:.5}}
-.curb{position:absolute;left:0;right:0;bottom:0;height:clamp(22px,3.2vw,46px);background:linear-gradient(#57514c 0 5px,#3a3532 5px)}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px;align-items:end}
+.hero{background:#1b1917;color:var(--paper);position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(48px,8vw,96px);line-height:.95}
-.hero h1 i{font-style:normal;display:block;font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-weight:400;text-transform:none;color:var(--amb);font-size:1.25em;line-height:.95;text-shadow:5px 5px 0 var(--red),-1px -1px 0 #141414;transform:rotate(-3deg);transform-origin:left}
+.hero h1 i{font-style:normal;display:block;color:var(--amb)}
 .hero .copy p{text-shadow:0 1px 2px #000}
 .hero p{font-size:clamp(17px,1.6vw,20px);max-width:36ch;color:#e6e1da}
-.hero .copy{padding-bottom:clamp(40px,6vw,88px)}
-.phead{background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23211e1c'/%3E%3Cpath d='M0 1.5H120M0 31.5H120M1.5 0V30M61.5 30V60' stroke='%232e2a27' stroke-width='3'/%3E%3C/svg%3E");color:var(--paper);border-bottom:10px solid var(--red);position:relative;overflow:hidden}
-.phead h1{font-family:"Sedgwick Ave Display","Permanent Marker",cursive;font-weight:400;text-transform:none;font-size:clamp(46px,7vw,84px);margin:0;color:#F5F3F0;text-shadow:5px 5px 0 var(--red);transform:rotate(-2deg);transform-origin:left;position:relative}
-.phead::after{content:"FIERO '88";position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%) rotate(-8deg);font:clamp(60px,12vw,150px)/1 "Sedgwick Ave Display","Permanent Marker",cursive;color:rgba(232,163,61,.13);white-space:nowrap;pointer-events:none}
-.sugg{background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23211e1c'/%3E%3Cpath d='M0 1.5H120M0 31.5H120M1.5 0V30M61.5 30V60' stroke='%232e2a27' stroke-width='3'/%3E%3C/svg%3E")}
+.hero{padding-bottom:clamp(40px,6vw,88px)}
+.hero figure{margin:0}
+.hero figcaption{font:13px "Courier Prime",monospace;color:#bdb6ac;margin-top:10px}
+.phead{background:#1b1917;color:var(--paper);border-bottom:10px solid var(--red);position:relative;overflow:hidden}
+.phead h1{font-size:clamp(42px,6vw,72px);margin:0;color:#F5F3F0}
+.sugg{background:#1b1917}
 .phead .note{color:var(--amb)}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--red);color:#fff;text-decoration:none;border:0;border-radius:3px;margin:0 10px 10px 0;font:700 16px Barlow,sans-serif;cursor:pointer}
 .btn.alt{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
 .btn.amb{background:var(--amb);color:var(--blk)}
 .btn:disabled{opacity:.5;cursor:default}
-.car{display:block;width:100%;height:auto}
-.card{background:var(--card);border:1px solid var(--edge);border-radius:2px;box-shadow:0 2px 6px rgba(60,40,20,.15);padding:28px;position:relative}
-.card::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(232,163,61,.55);transform:rotate(-4deg)}
-.grid>.card:nth-child(3n+2)::before{left:28%;transform:rotate(3deg)}
-.grid>.card:nth-child(3n)::before{left:70%;transform:rotate(-2deg)}
-.grid>.card:nth-child(odd){transform:rotate(-.4deg)}.grid>.card:nth-child(even){transform:rotate(.5deg)}
+.car{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:3px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:2px;padding:28px;position:relative}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;margin-top:36px}
 /* videos */
 .search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin:20px 0 14px;align-items:end}
@@ -110,7 +104,7 @@ input:focus,textarea:focus{border-color:var(--red)}
 .sugg{color:var(--paper)}
 .sugg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .sugg .note{color:var(--amb)}
-.sugg form{background:var(--card);color:var(--ink);padding:26px;border-radius:3px;display:grid;gap:14px;transform:rotate(.4deg)}
+.sugg form{background:var(--card);color:var(--ink);padding:26px;border-radius:3px;display:grid;gap:14px}
 .sugg label{font-weight:700;font-size:15px;display:grid;gap:6px}
 textarea{min-height:120px;resize:vertical}
 
@@ -185,12 +179,12 @@ textarea{min-height:120px;resize:vertical}
 .offer{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .offer li{padding-left:28px;position:relative}
 .offer li::before{content:"";position:absolute;left:0;top:.55em;width:16px;height:9px;background:var(--red);clip-path:polygon(0 100%,40% 0,100% 0,100% 100%)}
-.zones div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding:8px 0;font-size:15px}
-.zones div:last-child{border:0}
+#zones>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge);padding:8px 0;font-size:15px}
+#zones>div:last-child{border:0}
 .zones span:last-child{font-family:"Courier Prime",monospace;font-size:14px;color:var(--mute);text-align:right}
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.bcard{background:var(--blk);color:var(--paper);border-radius:3px;padding:26px;box-shadow:0 6px 18px rgba(0,0,0,.3);transform:rotate(-1deg)}
+.bcard{background:var(--blk);color:var(--paper);border-radius:3px;padding:26px;}
 .bcard b{font-family:Oswald,sans-serif;text-transform:uppercase;font-size:26px;display:block}
 .bcard .r{color:var(--amb);font-size:15px;margin-bottom:12px}
 .bcard p{margin:0;font-size:16px;overflow-wrap:anywhere}
@@ -233,7 +227,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 .lbx{position:absolute;top:10px;right:12px;min-height:44px;padding:0 16px;border:0;background:var(--red);color:#fff;font:700 15px Barlow,sans-serif;border-radius:3px;cursor:pointer}
 @media(max-width:600px){.lbn{position:absolute;bottom:16px}#lbp{left:16px}#lbn{right:16px}.lb{padding-bottom:96px}.lb img{max-height:calc(100dvh - 200px)}}
 .lost{text-align:center;display:grid;justify-items:center;gap:8px}
-.lost .big404{font:clamp(90px,20vw,200px)/1 "Sedgwick Ave Display","Permanent Marker",cursive;color:var(--amb);text-shadow:6px 6px 0 var(--red)}
+.lost .big404{font:700 clamp(90px,20vw,200px)/1 Oswald,sans-serif;color:var(--amb)}
 @media(max-width:760px){
  .menu{display:inline-flex}
  .links{display:none;position:absolute;left:0;right:0;top:100%;background:#141414;flex-direction:column;gap:0;padding:6px max(5vw,16px) 14px;border-bottom:4px solid var(--red)}
@@ -243,16 +237,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
  nav .wrap{flex-wrap:nowrap;position:static}
  .hero .copy{padding-top:0}
  .hero h1{font-size:clamp(44px,13vw,64px)}
- .wall .tg,.wall .big{display:none}
  .logo span{font-size:19px;white-space:nowrap}
  .logo svg{width:36px}
- .curb{display:none}
  .hero{padding-top:20px}
- .hero .car{order:-1;background:linear-gradient(transparent 91%,#3a3532 91%,#3a3532 93%,#57514c 93%);margin:0 calc(-1*max(5vw,16px));width:calc(100% + 2*max(5vw,16px));max-width:none;padding:0 12px}
+ .hero figure{order:-1}
  .hero .copy{padding-bottom:36px}
- .phead::after{display:none}
  .vid .meta{flex-wrap:wrap}
- .zones div{flex-wrap:wrap}
+ #zones>div{flex-wrap:wrap}
  .zones span:last-child{text-align:left}
 }
 @media(min-width:1400px){.vids{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -265,14 +256,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 }
 @media(max-width:600px){.grid,.vids{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}nav a.l{font-size:14px}nav .wrap{gap:4px 16px}.search{grid-template-columns:minmax(0,1fr)}}
 /* hover effects */
-.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,background-color .18s,color .18s,padding .18s}
-.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%);transform:translateX(-120%);transition:transform .5s}
-.btn::before{content:"";width:0;height:10px;margin-left:0;order:2;background:currentColor;clip-path:polygon(0 100%,40% 0,100% 0,100% 100%);transition:width .18s,margin .18s}
-.btn:not(:disabled):is(:hover,:focus-visible){transform:translate(-3px,-3px) rotate(-1deg);box-shadow:5px 5px 0 var(--amb)}
-.btn:not(:disabled):is(:hover,:focus-visible)::after{transform:translateX(120%)}
-.btn:not(:disabled):is(:hover,:focus-visible)::before{width:18px;margin-left:10px}
-.btn.alt:not(:disabled):is(:hover,:focus-visible){background:var(--red);color:#fff;box-shadow:inset 0 0 0 2px var(--red),5px 5px 0 var(--amb)}
-.btn.amb:not(:disabled):is(:hover,:focus-visible){box-shadow:5px 5px 0 var(--red)}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .15s,box-shadow .18s,background-color .18s,color .18s,padding .18s}
+.btn:not(:disabled):is(:hover,:focus-visible){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--amb)}
+.btn.alt:not(:disabled):is(:hover,:focus-visible){background:var(--red);color:#fff;box-shadow:inset 0 0 0 2px var(--red),4px 4px 0 var(--amb)}
+.btn.amb:not(:disabled):is(:hover,:focus-visible){box-shadow:4px 4px 0 var(--red)}
 .btn:not(:disabled):active{transform:translate(1px,1px);box-shadow:0 0 0 var(--amb);transition-duration:.05s}
 .chips button{transition:transform .15s,background-color .15s,box-shadow .15s}
 .chips button:is(:hover,:focus-visible){transform:translateY(-2px);box-shadow:3px 3px 0 var(--red)}
@@ -281,15 +268,14 @@ nav a.l{background:linear-gradient(var(--amb),var(--amb)) left bottom/0 3px no-r
 nav a.l:is(:hover,:focus-visible){background-size:100% 3px}
 .menu{transition:border-color .15s,color .15s}.menu:hover{border-color:var(--amb);color:var(--amb)}
 .vid{transition:transform .2s,box-shadow .2s}
-.vid:is(:hover,:focus-visible){transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--red)}
-.vid .meta em{transition:letter-spacing .2s}.vid:is(:hover,:focus-visible) .meta em{letter-spacing:.06em}
+.vid:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .follow a{transition:transform .18s,background-color .18s,color .18s,box-shadow .18s}
-.follow a:is(:hover,:focus-visible){background:var(--red);color:#fff;transform:translateX(6px);box-shadow:-6px 0 0 var(--amb)}
+.follow a:is(:hover,:focus-visible){background:var(--red);color:#fff;transform:translateX(4px)}
 .ph{transition:transform .2s,box-shadow .2s}
-.ph:is(:hover,:focus-visible){transform:translate(-3px,-3px) rotate(-.6deg);box-shadow:6px 6px 0 var(--red)}
+.ph:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .lbn,.lbx{transition:background-color .15s,transform .15s}.lbn:hover{background:var(--red);transform:scale(1.08)}.lbx:hover{background:var(--amb);color:var(--blk)}
-@media(hover:none){.btn:hover,.chips button:hover,.vid:hover,.follow a:hover,.ph:hover{transform:none;box-shadow:none}.btn:hover::before{width:0;margin-left:0}.btn:hover::after{transform:translateX(-120%)}.btn.alt:hover{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}}
-@media(prefers-reduced-motion:reduce){.btn,.btn::after,.btn::before,.chips button,.vid,.follow a,.ph,nav a.l{transition:none}.btn:hover,.btn:focus-visible,.vid:hover,.ph:hover,.chips button:hover,.follow a:hover{transform:none}.btn::after{display:none}}
+@media(hover:none){.btn:hover,.chips button:hover,.vid:hover,.follow a:hover,.ph:hover{transform:none;box-shadow:none}.btn.alt:hover{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}}
+@media(prefers-reduced-motion:reduce){.btn,.chips button,.vid,.follow a,.ph,nav a.l{transition:none}.btn:hover,.btn:focus-visible,.vid:hover,.ph:hover,.chips button:hover,.follow a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -303,55 +289,14 @@ nav a.l:is(:hover,:focus-visible){background-size:100% 3px}
 <!-- HOME -->
 <div class="view" id="v-home">
  <header class="hero band">
-  <svg class="wall" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-   <g font-family="Sedgwick Ave Display,Permanent Marker,cursive">
-    <g class="big" transform="rotate(-6 860 300)" opacity=".5">
-     <text x="860" y="330" text-anchor="middle" font-size="290" fill="#B3261E" stroke="#E8A33D" stroke-width="12" paint-order="stroke">Fiero</text>
-     <path d="M640 340v46M700 350v26M820 344v58M905 348v34M1010 342v50M1080 346v22" stroke="#B3261E" stroke-width="9" stroke-linecap="round"/>
-    </g>
-    <text class="tg" x="1210" y="110" font-size="76" fill="#E8A33D" opacity=".32" transform="rotate(7 1210 110)">'88</text>
-    <text class="tg" x="1250" y="520" font-size="58" fill="#F5F3F0" opacity=".2" transform="rotate(-10 1250 520)">V6</text>
-    <text class="tg" x="520" y="90" font-size="44" fill="#F5F3F0" opacity=".14" transform="rotate(-4 520 90)">25 yrs asleep</text>
-    <text class="tg" x="300" y="80" font-size="42" fill="#E8A33D" opacity=".2" transform="rotate(-5 300 80)">PHX</text>
-   </g>
-   <path d="M1120 220l14 30 33 4-24 22 6 33-29-16-29 16 6-33-24-22 33-4z" fill="none" stroke="#E8A33D" stroke-width="5" opacity=".35"/>
-   <path d="M330 600q40-40 90-10t90-14" fill="none" stroke="#B3261E" stroke-width="10" stroke-linecap="round" opacity=".35"/><path d="M500 568l18 10-20 8" fill="none" stroke="#B3261E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-   <g fill="#E8A33D" opacity=".3"><circle cx="1180" cy="290" r="4"/><circle cx="1196" cy="300" r="2.5"/><circle cx="1166" cy="306" r="3"/><circle cx="400" cy="160" r="3.5"/><circle cx="414" cy="150" r="2"/><circle cx="388" cy="172" r="2.5"/></g>
-  </svg>
-  <div class="curb"></div>
   <div class="wrap">
    <div class="copy">
-    <span class="note">Est. 1988</span>
+    <span class="note" style="color:var(--amb)">Phoenix, Arizona</span>
     <h1>Project <i>Fiero</i></h1>
     <p>A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix, Arizona. Find any build video below.</p>
     <a class="btn" href="#videos" id="jump">Search the videos</a><a class="btn alt" href="#sponsors">Partner with us</a>
    </div>
-   <svg class="car" viewBox="0 0 900 380" role="img" aria-label="Illustration of a red 1988 Pontiac Fiero Formula in side view: a low wedge shaped mid engine coupe with a rear spoiler and side air scoop">
-    <defs>
-     <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e5493d"/><stop offset=".5" stop-color="#B3261E"/><stop offset="1" stop-color="#6a130e"/></linearGradient>
-     <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b7884"/><stop offset=".45" stop-color="#1c232b"/><stop offset="1" stop-color="#0a0d11"/></linearGradient>
-     <radialGradient id="rim" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f4f4f4"/><stop offset=".55" stop-color="#aeb2b6"/><stop offset="1" stop-color="#585c62"/></radialGradient>
-     <g id="wheel"><circle r="47" fill="#0f0f0f"/><circle r="43" fill="none" stroke="#262626" stroke-width="3"/><circle r="31" fill="url(#rim)"/><g fill="#34373c"><path id="sp" d="M-7 -27 L7 -27 L4 -11 L-4 -11Z"/><use href="#sp" transform="rotate(72)"/><use href="#sp" transform="rotate(144)"/><use href="#sp" transform="rotate(216)"/><use href="#sp" transform="rotate(288)"/></g><circle r="9" fill="#2a2a2a"/><circle r="3.5" fill="#a3a7ac"/></g>
-    </defs>
-    <ellipse cx="458" cy="347" rx="400" ry="13" fill="#000" opacity=".6"/>
-    <circle cx="235" cy="304" r="56" fill="#0b0b0b"/><circle cx="690" cy="304" r="56" fill="#0b0b0b"/>
-    <path d="M104 304 L178 304 A57 57 0 0 1 292 304 L633 304 A57 57 0 0 1 747 304 L812 304 Q824 304 825 292 L826 214 Q825 202 812 201 L706 197 Q694 196 686 190 L606 153 Q596 148 582 148 L446 150 Q432 150 424 156 L336 210 L100 252 Q86 255 84 268 L84 290 Q86 304 104 304 Z" fill="url(#paint)"/>
-    <path d="M760 188 L832 182 Q838 182 836 188 L832 193 L762 196 Z" fill="#8a1912"/><rect x="780" y="194" width="6" height="7" fill="#141414"/><rect x="818" y="191" width="6" height="10" fill="#141414"/>
-    <path d="M350 206 L430 162 Q436 158 446 158 L578 157 Q590 157 600 163 L664 194 Z" fill="url(#glass)"/>
-    <path d="M528 157 L541 157 L549 198 L535 199 Z" fill="#141414"/>
-    <path d="M382 198 L444 164 L474 163 L412 199 Z" fill="#fff" opacity=".13"/>
-    <path d="M96 262 L338 217" stroke="#ff9a90" stroke-width="2.5" opacity=".75"/>
-    <path d="M300 244 L824 234" stroke="#ff8f86" stroke-width="2" opacity=".45"/><path d="M300 248 L824 238" stroke="#5e110c" stroke-width="2" opacity=".6"/>
-    <path d="M118 251 L198 236 M122 257 L200 242" stroke="#5e110c" stroke-width="2"/>
-    <path d="M318 214 L314 300 M556 200 Q562 250 556 300" stroke="#5e110c" stroke-width="2.2" fill="none"/>
-    <rect x="522" y="222" width="22" height="5" rx="2" fill="#262626"/>
-    <path d="M352 210 Q356 197 371 197 L378 212 Z" fill="#141414"/>
-    <path d="M574 233 L624 227 Q630 227 630 233 L630 257 L578 261 Q571 261 571 255 Z" fill="#141414"/><path d="M582 240 L622 236 M582 248 L622 244 M582 255 L622 251" stroke="#3a3a3a" stroke-width="2"/>
-    <path d="M100 293 L180 293 M290 293 L635 293 M745 293 L822 293" stroke="#161616" stroke-width="20"/>
-    <rect x="86" y="268" width="16" height="7" rx="2" fill="#E8A33D"/><rect x="812" y="211" width="14" height="27" rx="2" fill="#ff2a1f"/><rect x="814" y="244" width="11" height="6" rx="1" fill="#E8A33D"/>
-    <text x="352" y="275" font-family="Oswald,sans-serif" font-weight="700" font-size="17" letter-spacing="3" fill="#F5F3F0">FORMULA</text>
-    <use href="#wheel" x="235" y="298"/><use href="#wheel" x="690" y="298"/>
-   </svg>
+   <figure><img class="car" src="photos/01-curbside.jpg" width="1600" height="1200" alt="The red 1988 Fiero Formula parked at the curb on blocks, with its owner standing beside it" fetchpriority="high"><figcaption>The car as it sits today.</figcaption></figure>
   </div>
  </header>
 
@@ -497,7 +442,7 @@ nav a.l:is(:hover,:focus-visible){background-size:100% 3px}
 </div>
 <!-- NOT FOUND -->
 <div class="view" id="v-lost" hidden>
- <section class="phead band"><div class="wrap lost"><span class="big404">404</span><h1 style="transform:none">Page not found</h1><p>That page took a wrong turn. It may have moved, or the link may have a typo.</p><a class="btn amb" href="#home">Back to the videos</a></div></section>
+ <section class="phead band"><div class="wrap lost"><span class="big404">404</span><h1>Page not found</h1><p>That page took a wrong turn. It may have moved, or the link may have a typo.</p><a class="btn amb" href="#home">Back to the videos</a></div></section>
 </div>
 </main>
 

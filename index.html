@@ -148,7 +148,7 @@ textarea{min-height:120px;resize:vertical}
 .bar i.cur{background:repeating-linear-gradient(-45deg,var(--amb) 0 10px,#c98a2c 10px 20px);background-size:28px 28px;animation:stripes 1s linear infinite}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes stripes{to{background-position:28px 0}}
-.track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 10px;position:relative}
+.track{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0 10px;position:relative}
 .track li{position:relative;padding-top:34px}
 .track li::before{content:"";position:absolute;top:10px;left:0;right:-10px;height:4px;background:var(--edge)}
 .track li:last-child::before{right:50%}
@@ -160,7 +160,7 @@ textarea{min-height:120px;resize:vertical}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,163,61,.7)}100%{box-shadow:0 0 0 14px rgba(232,163,61,0)}}
 .track em{display:block;font:700 13px "Courier Prime",monospace;color:var(--mark);text-transform:uppercase}
 .track li.later em,.track li.next em{color:var(--mute)}
-.track b{display:block;font:600 18px/1.15 Oswald,sans-serif;text-transform:uppercase;margin:4px 0}
+.track b{display:block;font:600 17px/1.15 Oswald,sans-serif;text-transform:uppercase;margin:4px 0}
 .track li.cur b{color:var(--mark)}
 .track .d{font-size:14px;color:var(--mute);display:block}
 .track li.later{opacity:.75}
@@ -169,7 +169,7 @@ textarea{min-height:120px;resize:vertical}
 .log li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--edge)}
 .log em{font:700 13px "Courier Prime",monospace;color:var(--mark);font-style:normal;text-transform:uppercase}
 .log a{font-weight:700;color:var(--mark)}
-@media(max-width:900px){.track{grid-template-columns:minmax(0,1fr);gap:0}.track li{padding:0 0 22px 36px}.track li::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.track li:last-child::before{display:none}.track .dot{top:0}.prog-goal{text-align:left}}
+@media(max-width:900px){.track{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:0}.track li{padding:0 0 22px 36px}.track li::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.track li:last-child::before{display:none}.track .dot{top:0}.prog-goal{text-align:left}}
 @media(max-width:600px){.log li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.log em{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.bar i,.track .dot{animation:none!important}}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:2px}
@@ -437,7 +437,7 @@ nav a.l:is(:hover,:focus-visible){background-size:100% 3px}
  <header class="phead band"><div class="wrap"><span class="note">Where it stands</span><h1>The build</h1></div></header>
  <section class="band"><div class="wrap">
   <div class="prog">
-   <div class="prog-top"><div><span class="small">Build progress</span><b id="pcount"></b></div><div class="prog-goal"><span class="small">Current goal</span><b>Get the engine running</b></div></div>
+   <div class="prog-top"><div><span class="small">Build progress</span><b id="pcount"></b></div><div class="prog-goal"><span class="small">Working on now</span><b id="pnow"></b></div></div>
    <div class="bar" id="bar" role="img"></div>
   </div>
   <h2 class="sh">Milestones</h2>
@@ -582,10 +582,10 @@ $('more').addEventListener('click',()=>{const n=shown;shown+=STEP;draw();const a
 draw();
 
 /* build */
-const MS=[["done","Nov 5","Fuel sending unit pulled","The 25 year old unit came out crusted"],["done","Nov 5","First power in 25 years","Fan, a headlight and speakers work"],["done","Dec","Mounts installed","New engine and transmission mounts from West Coast Fiero"],["cur","Now","Engine running","The first start in 25 years"],["next","Next","Clutch install","Clutch from Centerforce"],["later","Later","Shifter cables, brakes and suspension","Shifter cables from California Push Pull"],["later","Later","Paint and finish","With help from a local shop"]];
+const MS=[["done","Nov 5","Fuel sending unit pulled","The 25 year old unit came out crusted"],["done","Nov 5","First power in 25 years","Fan, a headlight and speakers work"],["done","Dec","Mounts installed","New engine and transmission mounts from West Coast Fiero"],["cur","Now","Shifter cables","Shifter cables from California Push Pull"],["next","Next","Fuel system","The fuel sending unit needs replacing"],["later","Then","Engine running","The first start in 25 years"],["later","Later","Clutch install","Clutch from Centerforce"],["later","Later","Brakes and suspension",""],["later","Later","Paint and finish","With help from a local shop"]];
 const LOG=[["In progress","New update video",""],["Dec 2026","Both mounts are installed",""],["Dec 3, 2026","Working on the engine mounts","https://www.instagram.com/reel/DgeW_cahmsi/"],["Nov 24, 2026","West Coast Fiero mounts and stickers arrived","https://www.instagram.com/reel/DgG82tjBmyO/"],["Nov 5, 2026","Power to the car for the first time: the fan, a headlight and the speakers work","https://www.instagram.com/reel/DfYKRaxINUI/"],["Nov 5, 2026","Fuel sending unit pulled out. It was crusted and needs replacing","https://www.youtube.com/watch?v=APNWeX2Ub34"]];
 {const done=MS.filter(m=>m[0]==='done').length;
-$('pcount').textContent=done+' of '+MS.length+' milestones done';
+$('pcount').textContent=done+' of '+MS.length+' milestones done';$('pnow').textContent=MS.find(m=>m[0]==='cur')[2];
 $('bar').setAttribute('aria-label',done+' of '+MS.length+' milestones done, now working on: '+MS.find(m=>m[0]==='cur')[2]);
 $('bar').innerHTML=MS.map(m=>`<i class="${m[0]}"></i>`).join('');
 const lab={done:'Done',cur:'Working on it',next:'Up next',later:'Later'};

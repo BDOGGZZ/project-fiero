@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bdoggzz.github.io/project-fiero/sitemap.xml

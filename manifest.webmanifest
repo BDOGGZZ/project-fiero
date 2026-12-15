@@ -1,0 +1,16 @@
+{
+ "id": "/project-fiero/",
+ "name": "Project Fiero",
+ "short_name": "Fiero",
+ "description": "The build of a 1988 Pontiac Fiero Formula that sat for 25 years.",
+ "start_url": "/project-fiero/",
+ "scope": "/project-fiero/",
+ "display": "standalone",
+ "background_color": "#F4F2EE",
+ "theme_color": "#141414",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+  {"src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

@@ -21,9 +21,16 @@
 <meta name="twitter:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg">
 <link rel="canonical" href="https://bdoggzz.github.io/project-fiero/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23B3261E'/%3E%3Cpath d='M9 7h15v4.5H14.5v3.5H22v4.5h-7.5V25H9z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-mono-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-mono-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-mono-700.woff2) format("woff2")}
+</style>
 <style>
 :root{color-scheme:light;--bg:#F4F2EE;--paper:#FBFAF7;--ink:#141414;--mute:#56504A;--line:#141414;--hair:#D9D3C9;--red:#B3261E;--redl:#B3261E;--amb:#E8A33D;--blk:#141414;--on:#F4F2EE;--x:125%}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#121110;--paper:#1B1A18;--ink:#EEEBE6;--mute:#B5ADA3;--line:#EEEBE6;--hair:#34302C;--redl:#FF6B5E}}
@@ -229,23 +236,40 @@ figcaption{font:13px "IBM Plex Mono",monospace;color:var(--mute);margin-top:8px}
 
 /* 404 */
 .lost{padding-top:clamp(64px,10vw,140px);padding-bottom:clamp(64px,10vw,140px)}
-.lost .n{font-stretch:var(--x);font-weight:900;font-size:clamp(96px,20vw,220px);line-height:.85;color:var(--red);display:block}
+.lost .n{font-stretch:var(--x);font-weight:900;font-size:clamp(96px,20vw,220px);line-height:.85;color:var(--redl);display:block}
 
 /* footer */
 footer{background:var(--blk);color:#A9A199;font-size:14px;border-top:1px solid #34302C;padding-top:44px;padding-bottom:max(36px,env(safe-area-inset-bottom,0px))}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px 40px}
 footer .logo{color:#F4F2EE;font-size:20px;display:block;margin-bottom:8px}
-footer h2{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#78716A;margin:0 0 10px}
+footer h2{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#A39B92;margin:0 0 10px}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer a{color:#E6E1DA;text-decoration:none}
 footer a:hover{color:#fff;text-decoration:underline}
-footer .end{grid-column:1/-1;border-top:1px solid #34302C;padding-top:18px;font:12px "IBM Plex Mono",monospace;color:#78716A}
+footer .end{grid-column:1/-1;border-top:1px solid #34302C;padding-top:18px;font:12px "IBM Plex Mono",monospace;color:#A39B92}
+
+/* skip, latest, share */
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--amb);color:#141414;padding:10px 16px;font-weight:700;border-radius:2px;text-decoration:none}
+.skip:focus{top:12px}
+main:focus,h1[tabindex="-1"]:focus{outline:none}
+.latest{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 36px;align-items:center;text-decoration:none;color:inherit;padding-bottom:36px;margin-bottom:32px;border-bottom:1px solid var(--hair)}
+.latest .th{aspect-ratio:16/9;background:#26231F;overflow:hidden;border-radius:2px}
+.latest .th img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.latest:hover .th img{transform:scale(1.02)}
+.latest .k{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--redl);display:block;margin-bottom:10px}
+.latest h3{font-size:clamp(24px,2.8vw,36px);line-height:1.05;margin:0 0 12px}
+.latest .meta{font:500 13px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 0 20px}
+.latest .go{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-bottom:2px solid var(--red);padding-bottom:2px}
+.latest .go::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);transition:transform .15s}
+.latest:hover .go::after{transform:translateX(3px) rotate(45deg)}
+.share{margin-top:18px}
 
 /* responsive */
 @media(min-width:1400px){.vids{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:980px){
  .hero-top,.hero-sub,.story,.sugg .wrap,.contact,.prog{grid-template-columns:minmax(0,1fr)}
  .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .latest{grid-template-columns:minmax(0,1fr)}
  .cols{grid-template-columns:minmax(0,1fr);gap:44px}
  .ms li{grid-template-columns:44px 100px minmax(0,1fr)}
  .ms .d{grid-column:3}
@@ -279,19 +303,31 @@ footer .end{grid-column:1/-1;border-top:1px solid #34302C;padding-top:18px;font:
  .follow a::after{grid-row:1/3;grid-column:2}
  .follow b{font-size:19px}
 }
+@media print{
+ nav,footer,.sugg,.skip,.btn,.chips,.tools,.more,#count,.lb,.share,.msg{display:none!important}
+ body{background:#fff;color:#000;font-size:11pt}
+ :root{--bg:#fff;--paper:#fff;--ink:#000;--mute:#333;--hair:#bbb}
+ .band{padding:16px 0}
+ .view[hidden]{display:none!important}
+ a{text-decoration:none}
+ .vid,.ms li,.log li,.plist div,.sheet div{break-inside:avoid}
+}
 @media(hover:none){.vid:hover .th img,.ph:hover img{transform:none}.follow a:hover{padding-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Project Fiero","url":"https://bdoggzz.github.io/project-fiero/","description":"The build of a 1988 Pontiac Fiero Formula that sat for 25 years in Phoenix, Arizona.","sameAs":["https://www.youtube.com/channel/UCbBqU2iEzsyot6LBJco02_Q","https://www.tiktok.com/@project_fiero","https://www.instagram.com/project_fiero/"]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <nav aria-label="Main"><div class="wrap">
  <a class="logo" href="#home" aria-label="Project Fiero home">PROJECT <b>FIERO</b></a>
  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="links"><i></i>Menu</button>
  <div class="links" id="links"><a class="l" href="#home">Videos</a><a class="l" href="#story">Story</a><a class="l" href="#photos">Photos</a><a class="l" href="#build">Build</a><a class="l" href="#sponsors">Sponsors</a><a class="l" href="#suggest">Suggest</a><a class="l" href="#contact">Contact</a></div>
 </div></nav>
 
-<main>
+<noscript><p style="margin:0;padding:14px max(5vw,16px);background:#E8A33D;color:#141414;font-weight:600">Turn on JavaScript to search the videos and switch pages. Everything else is also on YouTube, TikTok and Instagram at @project_fiero.</p></noscript>
+<main id="main" tabindex="-1">
 <!-- HOME -->
 <div class="view" id="v-home">
  <header class="hero band">
@@ -313,12 +349,13 @@ footer .end{grid-column:1/-1;border-top:1px solid #34302C;padding-top:18px;font:
     </dl>
    </div>
   </div>
-  <figure class="shot"><img src="photos/01-curbside.jpg" width="1600" height="1200" alt="The red 1988 Fiero Formula parked at the curb on blocks, with its owner standing beside it" fetchpriority="high"><figcaption><span>The car as it sits today, up on blocks at the curb.</span><a href="#photos">All photos</a></figcaption></figure>
+  <figure class="shot"><img src="photos/01-curbside.jpg" srcset="photos/01-curbside-800.jpg 800w, photos/01-curbside-1200.jpg 1200w, photos/01-curbside.jpg 1600w" sizes="100vw" width="1600" height="1200" alt="The red 1988 Fiero Formula parked at the curb on blocks, with its owner standing beside it" fetchpriority="high"><figcaption><span>The car as it sits today, up on blocks at the curb.</span><a href="#photos">All photos</a></figcaption></figure>
  </header>
 
  <section class="band" id="videos">
   <div class="wrap">
    <div class="shead"><h2>Videos</h2><p>Every episode so far, from YouTube, TikTok and Instagram. Follow on <a href="https://www.youtube.com/channel/UCbBqU2iEzsyot6LBJco02_Q">YouTube</a> or <a href="https://www.instagram.com/project_fiero/">Instagram</a> to catch the next one.</p></div>
+   <a class="latest" id="latest" href="#"></a>
    <div class="tools">
     <div><label class="lbl" for="q">Search by topic, like fuel, mounts or shifter</label><input id="q" type="search" autocomplete="off" enterkeyhint="search"></div>
     <div class="chips" id="plat" role="group" aria-label="Filter by platform"></div>
@@ -392,7 +429,7 @@ footer .end{grid-column:1/-1;border-top:1px solid #34302C;padding-top:18px;font:
  <section class="band"><div class="wrap">
   <div class="prog">
    <div><span class="big" id="pcount"></span><div class="bar" id="bar" role="img"></div></div>
-   <dl class="status"><div class="now"><dt>Working on</dt><dd id="pnow"></dd></div><div><dt>Up next</dt><dd id="pnext"></dd></div></dl>
+   <div><dl class="status"><div class="now"><dt>Working on</dt><dd id="pnow"></dd></div><div><dt>Up next</dt><dd id="pnext"></dd></div></dl><button class="btn alt plain share" type="button" id="share">Share this build</button><p id="shared" class="msg" role="status" aria-live="polite" style="margin-top:8px"></p></div>
   </div>
   <h2 class="sh">Milestones</h2>
   <ol class="ms" id="track"></ol>
@@ -466,24 +503,28 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('op
 
 /* pages */
 const pages=['home','story','photos','build','sponsors','contact','lost'];
+let moved=false;
 const show=()=>{
  const h=location.hash.slice(1);
  const p=(h===''||h==='home'||h==='videos'||h==='suggest')?'home':(pages.includes(h)&&h!=='lost')?h:'lost';
- document.title=p==='lost'?'Page not found | Project Fiero':'Project Fiero';
+ const T={home:'Project Fiero: a 1988 Fiero Formula build',story:'The story | Project Fiero',photos:'Photos | Project Fiero',build:'The build | Project Fiero',sponsors:'Sponsors | Project Fiero',contact:'Contact | Project Fiero',lost:'Page not found | Project Fiero'};
+ document.title=T[p];
  links.classList.remove('open');menu.setAttribute('aria-expanded','false');
  for(const n of pages)$('v-'+n).hidden=n!==p;
  for(const a of document.querySelectorAll('nav a.l')){if(a.getAttribute('href')==='#'+(h==='suggest'?'suggest':p))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
  if(h==='videos'||h==='suggest')$(h).scrollIntoView();else window.scrollTo(0,0);
+ if(moved&&!(h==='videos'||h==='suggest')){const t=$('v-'+p).querySelector('h1');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
+ moved=true;
 };
 addEventListener('hashchange',show);
 /* photos */
 const PH=[...document.querySelectorAll('#gal .ph')];let pi=0,lastF=null;
-const lbShow=i=>{pi=(i+PH.length)%PH.length;const im=PH[pi].querySelector('img');$('lbi').src=im.src.replace('-t.jpg','.jpg');$('lbi').alt=im.alt;$('lbc').textContent=im.alt+'  ('+(pi+1)+' of '+PH.length+')'};
+const lbShow=i=>{pi=(i+PH.length)%PH.length;const im=PH[pi].querySelector('img');$('lbi').src=im.src.replace('-t.jpg','.jpg');$('lbi').alt=im.alt;$('lbc').textContent=im.alt+'  ('+(pi+1)+' of '+PH.length+')';for(const d of [1,-1]){const n=PH[(pi+d+PH.length)%PH.length].querySelector('img');new Image().src=n.src.replace('-t.jpg','.jpg')}};
 const lbClose=()=>{$('lb').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()};
 PH.forEach((b,i)=>b.addEventListener('click',()=>{lastF=b;lbShow(i);$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus()}));
 $('lbx').onclick=lbClose;$('lbp').onclick=()=>lbShow(pi-1);$('lbn').onclick=()=>lbShow(pi+1);
 $('lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
-addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(pi-1);if(e.key==='ArrowRight')lbShow(pi+1)});
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Tab'){const f=[$('lbx'),$('lbp'),$('lbn')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus();return}if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbShow(pi-1);if(e.key==='ArrowRight')lbShow(pi+1)});
 let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('lb').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(pi+(d<0?1:-1));tx=null});
 addEventListener('hashchange',()=>{if(!$('lb').hidden)lbClose()});
 
@@ -510,6 +551,11 @@ const V=[
  ["Instagram","1 or 2: you pick what happens next","Nov 25, 2026","Reel","https://www.instagram.com/reel/DgLMnIZzKnI/","vote shifter cables engine mounts"],
  ["Instagram","Quick update: working on the engine mounts","Dec 2, 2026","Reel","https://www.instagram.com/reel/DgeW_cahmsi/","engine mounts update psa push pull"]
 ];
+const thumb=u=>{let m;if(m=u.match(/[?&]v=([\w-]+)/))return 'yt-'+m[1];if(m=u.match(/video\/(\d+)/))return 'tt-'+m[1];if(m=u.match(/reel\/([\w-]+)/))return 'ig-'+m[1];return 'none'};
+const when=d=>Date.parse(d)||0;
+V.sort((a,b)=>when(b[2])-when(a[2]));
+{const L=V[0],el=$('latest');el.href=L[4];
+el.innerHTML=`<div class="th"><img src="thumbs/${thumb(L[4])}.jpg" alt="" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()"></div><div><span class="k">Latest video</span><h3>${esc(L[1])}</h3><p class="meta">${esc(L[0])} &nbsp;/&nbsp; ${esc(L[2])}</p><span class="go">Watch on ${esc(L[0])}</span></div>`;}
 const plats=['All','YouTube','TikTok','Instagram'];
 const STEP=matchMedia('(min-width:1400px)').matches?8:6;let plat='All',shown=STEP;
 $('plat').innerHTML=plats.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==='All'}">${p}</button>`).join('');
@@ -525,7 +571,6 @@ const draw=()=>{
   :`<div class="empty" role="status"><h3>No videos found</h3><p>Nothing matches "${esc($('q').value.trim())}"${plat!=='All'?' on '+esc(plat):''} yet. Try fuel, mounts or shifter, or suggest it as a video idea.</p><div><button class="btn plain" type="button" id="clear">Clear search</button><a class="btn alt" href="#suggest">Suggest it as a video</a></div></div>`;
  const c=$('clear');if(c)c.addEventListener('click',()=>{$('q').value='';plat='All';shown=STEP;for(const x of $('plat').children)x.setAttribute('aria-pressed',x.dataset.p==='All');draw();$('q').focus()});
 };
-const thumb=u=>{let m;if(m=u.match(/[?&]v=([\w-]+)/))return 'yt-'+m[1];if(m=u.match(/video\/(\d+)/))return 'tt-'+m[1];if(m=u.match(/reel\/([\w-]+)/))return 'ig-'+m[1];return 'none'};
 $('q').addEventListener('input',()=>{shown=STEP;draw()});
 $('more').addEventListener('click',()=>{const n=shown;shown+=STEP;draw();const a=$('vids').children[n];if(a)a.focus({preventScroll:true})});
 draw();
@@ -542,6 +587,11 @@ $('bar').innerHTML=MS.map(m=>`<i class="${m[0]}"></i>`).join('');
 const lab={done:'Done',cur:'Working on it',next:'Up next',later:'Planned'};
 $('track').innerHTML=MS.map(([st,w,t,d],i)=>`<li class="${st}"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="st">${st==='done'?'Done, '+w:lab[st]}</span><b>${t}</b><span class="d">${d}</span></li>`).join('');
 $('log').innerHTML=LOG.map(([w,t,u])=>`<li><em>${w}</em><span>${t}</span>${u?`<a href="${u}">Watch</a>`:''}</li>`).join('');}
+
+/* share */
+$('share').addEventListener('click',async()=>{const m=$('shared'),url='https://bdoggzz.github.io/project-fiero/#build';
+ if(navigator.share){try{await navigator.share({title:'Project Fiero',text:'Follow the build of a 1988 Fiero Formula',url});return}catch(e){if(e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(url);m.className='msg ok';m.textContent='Link copied. Paste it anywhere to share.'}catch(e){m.className='msg info';m.textContent='Share this link: '+url}});
 
 /* sponsors */
 const offer=["Your decal on the car at Phoenix car shows and meets","Videos on YouTube showing your products being used on the build","Build updates on Instagram with your company tagged","A spot in the sponsor section of the @project_fiero profile","High quality photos you are welcome to use","A short report each month so you can follow along"];

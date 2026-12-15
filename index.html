@@ -39,6 +39,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:var(--x);font-weight:800;line-height:1;letter-spacing:-.01em;margin:0 0 .5em;text-transform:uppercase}
+h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 h2{font-size:clamp(30px,4.2vw,52px)}
 h3{font-size:19px;letter-spacing:.01em}
 p{margin:0 0 1em}
@@ -246,6 +247,8 @@ footer h2{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;lette
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer a{color:#E6E1DA;text-decoration:none}
 footer a:hover{color:#fff;text-decoration:underline}
+@media(pointer:coarse){footer ul{gap:0}footer li a{display:inline-flex;align-items:center;min-height:44px}.log a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}}
+@media(max-width:600px){.hero{display:flex;flex-direction:column}.hero>.wrap{display:contents}.hero-top{order:1;padding-bottom:24px}.hero .shot{order:2;margin-top:0}.hero-sub{order:3}.hero .shot img{height:clamp(190px,56vw,260px);object-position:50% 58%}}
 footer .end{grid-column:1/-1;border-top:1px solid #34302C;padding-top:18px;font:12px "IBM Plex Mono",monospace;color:#A39B92}
 
 /* skip, latest, share */
@@ -313,7 +316,7 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}
  .vid,.ms li,.log li,.plist div,.sheet div{break-inside:avoid}
 }
 @media(hover:none){.vid:hover .th img,.ph:hover img{transform:none}.follow a:hover{padding-left:0}}
-nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -350,7 +353,7 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
     </dl>
    </div>
   </div>
-  <figure class="shot"><img src="photos/01-curbside.jpg" srcset="photos/01-curbside-800.jpg 800w, photos/01-curbside-1200.jpg 1200w, photos/01-curbside.jpg 1600w" sizes="100vw" width="1600" height="1200" alt="The red 1988 Fiero Formula parked at the curb on blocks, with its owner standing beside it" fetchpriority="high"><figcaption><span>The car as it sits today, up on blocks at the curb.</span><a href="#photos">All photos</a></figcaption></figure>
+  <figure class="shot"><img src="photos/01-curbside.jpg" srcset="photos/01-curbside-640.jpg 640w, photos/01-curbside-800.jpg 800w, photos/01-curbside-1200.jpg 1200w, photos/01-curbside.jpg 1600w" sizes="(max-width:600px) 67vw, 100vw" width="1600" height="1200" alt="The red 1988 Fiero Formula parked at the curb on blocks, with its owner standing beside it" fetchpriority="high"><figcaption><span>The car as it sits today, up on blocks at the curb.</span><a href="#photos">All photos</a></figcaption></figure>
  </header>
 
  <section class="band" id="videos">
@@ -610,6 +613,8 @@ $('copy').addEventListener('click',async()=>{const m=$('copied');try{await navig
 const TO='dossbray65@gmail.com';
 const stat=$('sstat');
 const say=(type,html)=>{stat.className='msg '+type;stat.innerHTML=html};
+$('semail').addEventListener('blur',()=>{const v=$('semail').value.trim();if(v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('semail').classList.add('field-err');say('err','That email address does not look right. Please check it, or leave it blank.')}});
+$('semail').addEventListener('input',()=>{if($('semail').classList.contains('field-err')){$('semail').classList.remove('field-err');if(stat.classList.contains('err'))stat.textContent=''}});
 $('stext').addEventListener('input',()=>{$('scount').textContent=$('stext').value.length+' of 1000 characters';$('stext').classList.remove('field-err')});
 const mailHref=(topic,text,name,from)=>'mailto:'+TO+'?subject='+encodeURIComponent('Project Fiero suggestion: '+topic)+'&body='+encodeURIComponent(text+(name?'\n\nFrom: '+name:'')+(from?'\nReply to: '+from:''));
 $('sform').addEventListener('submit',async e=>{
@@ -631,7 +636,9 @@ $('sform').addEventListener('submit',async e=>{
  }catch(err){sent=false}
  btn.disabled=false;btn.textContent='Send suggestion';
  if(sent){
-  say('ok','Thank you! Your suggestion was sent to Project Fiero.');
+  const lv=$('latest'),lt=lv&&lv.querySelector('h3');
+  say('ok','Thank you! Your suggestion was sent to Project Fiero.'+(lv&&lt?'<br>While you are here, watch the latest video: <a id="slatest"></a>':''));
+  if(lv&&lt){const a=$('slatest');a.href=lv.href;a.textContent=lt.textContent}
   $('stext').value='';$('scount').textContent='0 of 1000 characters';
  }else{
   say('err','Sorry, your suggestion could not be sent from this page right now. You can still send it by email:<br><a class="btn" style="margin-top:10px" id="smail">Send by email instead</a>');

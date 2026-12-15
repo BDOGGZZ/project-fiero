@@ -313,6 +313,7 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}
  .vid,.ms li,.log li,.plist div,.sheet div{break-inside:avoid}
 }
 @media(hover:none){.vid:hover .th img,.ph:hover img{transform:none}.follow a:hover{padding-left:0}}
+nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -516,7 +517,8 @@ const show=()=>{
  if(moved&&!(h==='videos'||h==='suggest')){const t=$('v-'+p).querySelector('h1');if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}
  moved=true;
 };
-addEventListener('hashchange',show);
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(document.startViewTransition&&!calm.matches&&h!=='videos'&&h!=='suggest')document.startViewTransition(show);else show()});
 /* photos */
 const PH=[...document.querySelectorAll('#gal .ph')];let pi=0,lastF=null;
 const lbShow=i=>{pi=(i+PH.length)%PH.length;const im=PH[pi].querySelector('img');$('lbi').src=im.src.replace(/-t\.webp$/,'.jpg');$('lbi').alt=im.alt;$('lbc').textContent=im.alt+'  ('+(pi+1)+' of '+PH.length+')';for(const d of [1,-1]){const n=PH[(pi+d+PH.length)%PH.length].querySelector('img');new Image().src=n.src.replace(/-t\.webp$/,'.jpg')}};

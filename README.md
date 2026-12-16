@@ -5,10 +5,10 @@ The website for Project Fiero, a 1988 Pontiac Fiero Formula that sat for 25 year
 ## Pages
 
 - **Videos** (home): search every build video from YouTube, TikTok and Instagram, plus a suggestion box
-- **Story**: the car, the spec sheet and the parts from partners
+- **Story**: the car, the spec sheet, a short history of the Fiero Formula (facts checked against several sources) and the parts from partners
 - **Photos**: photos of the car so far, tap one to see it bigger
 - **Build**: where the build stands and what is coming next
-- **Sponsors**: current partners, what partners get and decal zones
+- **Sponsors**: a card for each partner (what they gave the build, a short note about the company, and a link to their website), what partners get and decal zones. The home page has a small thank you strip that links to each partner. Partner links use `rel="sponsored"`. To add a partner, copy one of the `<li>` cards in the Sponsors page and the matching link in the home page strip. Only write facts from the company's own website.
 - **Contact**: email and social links
 
 ## How it works

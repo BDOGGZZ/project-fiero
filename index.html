@@ -125,6 +125,13 @@ input:focus,textarea:focus,select:focus{border-color:var(--red)}
 .empty p{max-width:52ch}
 
 /* suggestion */
+.thanks{padding:22px max(5vw,16px,env(safe-area-inset-right,0px)) 22px max(5vw,16px,env(safe-area-inset-left,0px));border-top:1px solid var(--hair)}
+.thanks .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.thanks h2{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0}
+.thanks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px;flex:1}
+.thanks ul a{display:inline-flex;align-items:center;min-height:44px;font-stretch:var(--x);font-weight:800;font-size:17px;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;transition:border-color .15s,color .15s}
+.thanks ul a:hover{color:var(--redl);border-bottom-color:currentColor}
+.thanks .more-l{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:15px;color:var(--redl);text-underline-offset:3px}
 .sugg{background:var(--blk);color:#F4F2EE}
 .sugg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);align-items:start}
 .sugg p{color:#CFC9C1;max-width:44ch}
@@ -204,11 +211,33 @@ figcaption{font:13px "IBM Plex Mono",monospace;color:var(--mute);margin-top:8px}
 .log a{font-weight:700;color:var(--redl);white-space:nowrap}
 
 /* sponsors */
-.plist{margin:0;border-top:3px solid var(--line)}
-.plist div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px 24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--hair)}
-.plist dt{font-stretch:var(--x);font-weight:800;font-size:clamp(20px,2.2vw,26px);text-transform:uppercase;line-height:1.1}
-.plist dd{margin:0}
-.plist .k{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.sp-h{margin-top:0}
+.sp-lead{margin:14px 0 0;color:var(--mute)}
+.sp{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.sp li{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--hair);border-top:4px solid var(--line);padding:22px 22px 18px;transition:border-color .15s,transform .15s,box-shadow .15s}
+.sp-top{display:flex;flex-direction:column;gap:6px}
+.sp h3{font-stretch:var(--x);font-weight:800;font-size:clamp(20px,2vw,25px);text-transform:uppercase;line-height:1.1;margin:0}
+.sp-go{color:inherit;text-decoration:none}
+.sp-go::after{content:"";position:absolute;inset:0;z-index:1}
+.sp .k{font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.sp dl{margin:16px 0 0;flex:1}
+@supports(grid-template-rows:subgrid){.sp li{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}.sp dl{display:contents}.sp dl div:first-child{margin-top:16px}}
+.sp dl div{padding:10px 0;border-top:1px solid var(--hair)}
+.sp dt{font:500 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:4px}
+.sp dd{margin:0;font-size:16px}
+.sp-foot{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;justify-content:space-between;gap:8px 16px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--hair)}
+.sp-url{display:inline-flex;align-items:center;gap:6px;font:700 14px "IBM Plex Mono",monospace;color:var(--redl)}
+.sp .ar{transition:transform .15s}
+.sp-sub{position:relative;z-index:2;font-weight:700;font-size:15px;color:var(--ink);text-underline-offset:3px;min-height:24px;display:inline-flex;align-items:center}
+.sp-sub:hover{color:var(--redl)}
+@media(hover:hover){.sp li:hover{border-top-color:var(--red);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}.sp li:hover .sp-go{color:var(--redl)}.sp li:hover .ar{transform:translate(2px,-2px)}}
+.sp-go:focus-visible{outline:none}
+.sp-go:focus-visible::after{outline:3px solid var(--amb);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.sp li,.sp .ar{transition:none}.sp li:hover{transform:none}}
+.aboutf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;margin:16px 0 28px}
+.aboutf p{margin:0 0 12px;max-width:62ch}
+.sheet dt a{color:inherit;text-decoration-color:var(--redl);text-underline-offset:3px}
+.sp-more{margin:12px 0 0}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:64px}
 .cols h2{font-size:19px;padding-bottom:12px;border-bottom:3px solid var(--line);margin-bottom:6px}
 .offer{list-style:none;margin:0;padding:0;counter-reset:o}
@@ -282,6 +311,14 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}
  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
  footer .wrap>div:first-child{grid-column:1/-1}
 }
+@media(min-width:761px) and (max-width:1100px){
+ .sp{grid-template-columns:minmax(0,1fr)}
+ .sp li{display:grid;grid-row:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);grid-template-rows:none;column-gap:32px}
+ .sp-top{grid-column:1;grid-row:1/span 2}
+ .sp dl{display:block;grid-column:2;margin:0}
+ .sp dl div:first-child{margin-top:0;border-top:0;padding-top:0}
+ .sp-foot{grid-column:2}
+}
 @media(max-width:760px){
  .menu{display:inline-flex}
  .logo{font-size:15px;letter-spacing:.03em}
@@ -291,11 +328,15 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}
  nav a.l{padding:14px 0;font-size:17px;border-bottom:1px solid #2C2826}
  nav a.l[aria-current=page]{border-bottom-color:#2C2826;color:var(--amb)}
  .sheet{grid-template-columns:minmax(0,1fr)}
+ .aboutf{grid-template-columns:minmax(0,1fr)}
  .sheet div{grid-template-columns:120px minmax(0,1fr)}
  .tools{grid-template-columns:minmax(0,1fr)}
- .plist div{grid-template-columns:minmax(0,1fr)}
+ .sp{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
+ .thanks .wrap{flex-direction:column;align-items:flex-start;gap:6px}
+ .thanks ul{flex-direction:column;gap:0}
+ .thanks ul a{min-height:40px;font-size:16px}
  .vids{grid-template-columns:minmax(0,1fr)}
  .chips button{flex:1;padding:0 8px}
  .ms li{grid-template-columns:34px minmax(0,1fr)}
@@ -310,15 +351,21 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}
  .follow b{font-size:19px}
 }
 @media print{
- nav,footer,.sugg,.skip,.btn,.chips,.tools,.more,#count,.lb,.share,.msg{display:none!important}
+ nav,footer,.sugg,.skip,.btn,.chips,.tools,.more,#count,.lb,.share,.msg,.more-l,.sp-sub{display:none!important}
  body{background:#fff;color:#000;font-size:11pt}
  :root{--bg:#fff;--paper:#fff;--ink:#000;--mute:#333;--hair:#bbb}
  .band{padding:16px 0}
  .view[hidden]{display:none!important}
  a{text-decoration:none}
- .vid,.ms li,.log li,.plist div,.sheet div,figure{break-inside:avoid}
+ .vid,.ms li,.log li,.sp li,.sheet div,figure{break-inside:avoid}
  .shot img,figure img{max-height:3.4in}
  .log a{display:none!important}
+ .sp-lead{display:none}
+ .sp{gap:10px;margin-top:12px}
+ .sp li{padding:10px 14px;box-shadow:none;transform:none}
+ .sp dl div{padding:6px 0}
+ .sp-foot{margin-top:6px;padding-top:6px}
+ .cols{margin-top:28px}
  .pqr{display:block!important;float:left;width:.8in;height:.8in;margin:16px 14px 0 0}
  main::after{content:"Scan or visit bdoggzz.github.io/project-fiero";display:block;margin-top:16px;padding-top:.32in;min-height:.48in;break-inside:avoid;font:10pt 'IBM Plex Mono',monospace}
 }
@@ -377,6 +424,14 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
   </div>
  </section>
 
+ <section class="thanks" aria-labelledby="thx">
+  <div class="wrap">
+   <h2 id="thx">Thanks to our partners</h2>
+   <ul><li><a href="https://westcoastfiero.com/" rel="sponsored">West Coast Fiero</a></li><li><a href="https://www.centerforce.com/" rel="sponsored">Centerforce</a></li><li><a href="https://push-pull.com/" rel="sponsored">California Push Pull</a></li></ul>
+   <a class="more-l" href="#sponsors">Meet the partners</a>
+  </div>
+ </section>
+
  <section class="sugg band" id="suggest">
   <div class="wrap">
    <div>
@@ -419,8 +474,14 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
   </div>
   <h2 class="sh">Spec sheet</h2>
   <dl class="sheet"><div><dt>Year and model</dt><dd>1988 Pontiac Fiero Formula</dd></div><div><dt>Engine</dt><dd>Original 2.8L V6 with multiport fuel injection</dd></div><div><dt>Transmission</dt><dd>5 speed manual</dd></div><div><dt>Paint</dt><dd>Original red</dd></div><div><dt>Interior</dt><dd>Tan</dd></div><div><dt>Odometer</dt><dd>About 120,365 miles</dd></div><div><dt>Where it sat</dt><dd>A side yard, for 25 years</dd></div><div><dt>Wheels</dt><dd>A temporary set for now</dd></div></dl>
+  <h2 class="sh">About the Fiero Formula</h2>
+  <div class="aboutf">
+   <p>The Pontiac Fiero was a two seat, mid engine car built from 1984 to 1988, with plastic body panels on a steel frame. The frame was strong enough to drive with no panels on it at all. 1988 was the Fiero's last year, and the only year of the Formula.</p>
+   <p>The Formula put the 2.8L V6, the WS6 sport suspension, a rear spoiler and a 120 mph speedometer on the plain coupe body instead of the GT's styling. The 1988 model year also brought a redesigned suspension. Pontiac built only about 5,500 Formulas.</p>
+  </div>
   <h2 class="sh">Parts from partners</h2>
-  <dl class="sheet"><div><dt>West Coast Fiero</dt><dd>Engine and transmission mounts <em>Both mounts are installed</em></dd></div><div><dt>Centerforce</dt><dd>Clutch</dd></div><div><dt>California Push Pull</dt><dd>Shifter cables</dd></div></dl>
+  <dl class="sheet"><div><dt><a href="https://westcoastfiero.com/" rel="sponsored">West Coast Fiero</a></dt><dd>Engine and transmission mounts <em>Both mounts are installed</em></dd></div><div><dt><a href="https://www.centerforce.com/" rel="sponsored">Centerforce</a></dt><dd>Clutch</dd></div><div><dt><a href="https://push-pull.com/" rel="sponsored">California Push Pull</a></dt><dd>Shifter cables</dd></div></dl>
+  <p class="small sp-more">More about each partner on the <a href="#sponsors">Sponsors page</a>.</p>
   <div class="after"><a class="btn" href="#photos">See the photos</a><a class="btn alt" href="#home">Watch the videos</a></div>
  </div></section>
 </div>
@@ -456,11 +517,19 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
 <div class="view" id="v-sponsors" hidden>
  <header class="phead band"><div class="wrap"><h1>Sponsors</h1><p>Project Fiero is open to working with companies and local shops that want to be part of the build. Every partner is thanked on the channels.</p></div></header>
  <section class="band"><div class="wrap">
-  <dl class="plist">
-   <div><dt>West Coast Fiero</dt><dd>Engine and transmission mounts</dd><dd class="k">Parts partner</dd></div>
-   <div><dt>Centerforce</dt><dd>Clutch</dd><dd class="k">Clutch partner</dd></div>
-   <div><dt>California Push Pull</dt><dd>Shifter cables</dd><dd class="k">Parts partner</dd></div>
-  </dl>
+  <h2 class="sh sp-h">Our partners</h2>
+  <p class="sp-lead">These companies helped with parts for the build. Tap a partner to visit their website.</p>
+  <ul class="sp">
+   <li><div class="sp-top"><h3><a class="sp-go" href="https://westcoastfiero.com/" rel="sponsored">West Coast Fiero</a></h3><span class="k">Parts partner</span></div>
+    <dl><div><dt>For the build</dt><dd>Engine and transmission mounts. Both are installed.</dd></div><div><dt>About them</dt><dd>A small shop that has made performance Fiero parts and engine swap kits since 1986. Founder Chris West started it after buying his own Fiero, and his team builds the parts.</dd></div></dl>
+    <p class="sp-foot"><span class="sp-url">westcoastfiero.com<svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><a class="sp-sub" href="https://www.youtube.com/watch?v=rV6hP-9Pvhk">Watch the video</a></p></li>
+   <li><div class="sp-top"><h3><a class="sp-go" href="https://www.centerforce.com/" rel="sponsored">Centerforce</a></h3><span class="k">Clutch partner</span></div>
+    <dl><div><dt>For the build</dt><dd>Clutch.</dd></div><div><dt>About them</dt><dd>A three generation, family owned company that makes performance clutches and flywheels. Everything is made in Prescott, Arizona.</dd></div></dl>
+    <p class="sp-foot"><span class="sp-url">centerforce.com<svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></p></li>
+   <li><div class="sp-top"><h3><a class="sp-go" href="https://push-pull.com/" rel="sponsored">California Push Pull</a></h3><span class="k">Parts partner</span></div>
+    <dl><div><dt>For the build</dt><dd>Shifter cables.</dd></div><div><dt>About them</dt><dd>A cable maker in Chico, California. They build push pull and shift control cables, including custom cable assemblies.</dd></div></dl>
+    <p class="sp-foot"><span class="sp-url">push-pull.com<svg class="ar" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><a class="sp-sub" href="https://www.youtube.com/watch?v=gKcuk1n8c3w">See the shifting problem</a></p></li>
+  </ul>
   <div class="cols">
    <div><h2>What partners get</h2><ol class="offer" id="offer"></ol></div>
    <div><h2>Decal zones</h2><div id="zones"></div><p class="small" style="margin:12px 0 0">Placement ideas only, worked out with each partner.</p></div>

@@ -11,14 +11,14 @@
 <meta property="og:description" content="A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bdoggzz.github.io/project-fiero/">
-<meta property="og:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg">
+<meta property="og:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Project Fiero: a red 1988 Fiero Formula parked on the street">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Project Fiero">
 <meta name="twitter:description" content="A 1988 Pontiac Fiero Formula that sat for 25 years, being brought back to the road in Phoenix.">
-<meta name="twitter:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg">
+<meta name="twitter:image" content="https://bdoggzz.github.io/project-fiero/og-image.jpg?v=2">
 <link rel="canonical" href="https://bdoggzz.github.io/project-fiero/">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -26,10 +26,10 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-mono-400.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-mono-500.woff2) format("woff2")}
-@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-mono-700.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B0,U+2013-2014,U+2018-201D,U+2026}@font-face{font-family:Archivo;font-style:normal;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-full.woff2) format("woff2");unicode-range:U+00A1-00AF,U+00B1-024F,U+2000-2012,U+2015-2017,U+201E-2025,U+2027-21FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-mono-400.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B0,U+2013-2014,U+2018-201D,U+2026}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/plex-mono-400-full.woff2) format("woff2");unicode-range:U+00A1-00AF,U+00B1-024F,U+2000-2012,U+2015-2017,U+201E-2025,U+2027-21FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-mono-500.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B0,U+2013-2014,U+2018-201D,U+2026}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/plex-mono-500-full.woff2) format("woff2");unicode-range:U+00A1-00AF,U+00B1-024F,U+2000-2012,U+2015-2017,U+201E-2025,U+2027-21FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-mono-700.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00B0,U+2013-2014,U+2018-201D,U+2026}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/plex-mono-700-full.woff2) format("woff2");unicode-range:U+00A1-00AF,U+00B1-024F,U+2000-2012,U+2015-2017,U+201E-2025,U+2027-21FF}
 </style>
 <style>
 :root{color-scheme:light;--bg:#F4F2EE;--paper:#FBFAF7;--ink:#141414;--mute:#56504A;--line:#141414;--hair:#D9D3C9;--red:#B3261E;--redl:#B3261E;--amb:#E8A33D;--blk:#141414;--on:#F4F2EE;--x:125%}
@@ -39,7 +39,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px
 html,body{overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:var(--x);font-weight:800;line-height:1;letter-spacing:-.01em;margin:0 0 .5em;text-transform:uppercase}
-h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
+.pqr{display:none}h2,h3{text-wrap:balance}p,li,dd,figcaption{text-wrap:pretty}
 h2{font-size:clamp(30px,4.2vw,52px)}
 h3{font-size:19px;letter-spacing:.01em}
 p{margin:0 0 1em}
@@ -89,7 +89,8 @@ nav a.l[aria-current=page]{color:#fff;border-bottom-color:var(--red)}
 .status .now dd{color:var(--redl)}
 .status h2{font-size:13px;font-stretch:100%;font-weight:700;letter-spacing:.12em;margin:12px 0 4px}
 .shot{margin:0 calc(-1*max(5vw,16px));position:relative}
-.shot img{width:100%;height:clamp(260px,46vw,640px);object-fit:cover;object-position:50% 62%}
+.shot picture{display:block}.shot img{width:100%;height:clamp(260px,46vw,640px);object-fit:cover;object-position:50% 62%}
+@media(min-width:601px){.hero .shot img{height:clamp(260px,46vw,max(640px,37.5vw));object-position:50% 10%}}
 .shot figcaption{padding:10px max(5vw,16px);font:13px "IBM Plex Mono",monospace;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 
 /* section heads */
@@ -168,8 +169,9 @@ figcaption{font:13px "IBM Plex Mono",monospace;color:var(--mute);margin-top:8px}
 .ph span b{color:var(--ink);font-weight:500;margin-right:8px}
 .lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.95);display:flex;align-items:center;justify-content:center;gap:8px;padding:56px 8px 16px}
 .lb figure{margin:0;max-width:min(1200px,100%);flex:1;display:grid;gap:10px;justify-items:center}
-.lb img{max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);object-fit:contain}
+.lb picture{display:contents}.lb img{max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);object-fit:contain}
 .lb figcaption{color:#F4F2EE;text-align:center}
+@media(max-height:500px) and (min-width:601px){.lb{padding-top:12px;padding-bottom:12px}.lb img{max-height:calc(100dvh - 60px)}}
 .lbn{flex:none;width:48px;height:64px;border:1px solid #4A4540;background:transparent;color:#fff;font-size:30px;border-radius:2px;cursor:pointer;transition:background-color .15s}
 .lbn:hover{background:#2A2724}
 .lbx{position:absolute;top:10px;right:12px;min-height:44px;padding:0 16px;border:1px solid #4A4540;background:transparent;color:#fff;font:600 14px Archivo,sans-serif;border-radius:2px;cursor:pointer}
@@ -177,13 +179,14 @@ figcaption{font:13px "IBM Plex Mono",monospace;color:var(--mute);margin-top:8px}
 
 /* build */
 .prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding:8px 0 28px;border-bottom:1px solid var(--line)}
-.prog .big{font-stretch:var(--x);font-weight:800;font-size:clamp(28px,8.6vw,62px);line-height:.95;text-transform:uppercase;display:block}
+.prog>div:first-child{container-type:inline-size}.prog .big{font-stretch:var(--x);font-weight:800;font-size:clamp(28px,8.6vw,62px);font-size:clamp(28px,min(8.6vw,11cqi),62px);line-height:.95;text-transform:uppercase;display:block}
 .prog .big span{color:var(--redl)}
 .prog dl{margin:0}
 .bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;height:14px;margin-top:20px}
 .bar i{background:var(--hair)}
 .bar i.done{background:var(--red)}
 .bar i.cur{background:var(--amb)}
+@media(forced-colors:active){.bar i{forced-color-adjust:none;background:Canvas;border:1px solid CanvasText}.bar i.done{background:CanvasText}.bar i.cur{background:Highlight;border-color:Highlight}}
 .ms{list-style:none;margin:0;padding:0;counter-reset:ms}
 .ms li{display:grid;grid-template-columns:56px 120px minmax(0,1fr) minmax(0,1.2fr);gap:8px 20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair)}
 .ms .n{font:500 13px "IBM Plex Mono",monospace;color:var(--mute)}
@@ -313,7 +316,11 @@ main:focus,h1[tabindex="-1"]:focus{outline:none}
  .band{padding:16px 0}
  .view[hidden]{display:none!important}
  a{text-decoration:none}
- .vid,.ms li,.log li,.plist div,.sheet div{break-inside:avoid}
+ .vid,.ms li,.log li,.plist div,.sheet div,figure{break-inside:avoid}
+ .shot img,figure img{max-height:3.4in}
+ .log a{display:none!important}
+ .pqr{display:block!important;float:left;width:.8in;height:.8in;margin:16px 14px 0 0}
+ main::after{content:"Scan or visit bdoggzz.github.io/project-fiero";display:block;margin-top:16px;padding-top:.32in;min-height:.48in;break-inside:avoid;font:10pt 'IBM Plex Mono',monospace}
 }
 @media(hover:none){.vid:hover .th img,.ph:hover img{transform:none}.follow a:hover{padding-left:0}}
 nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
@@ -353,7 +360,7 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
     </dl>
    </div>
   </div>
-  <figure class="shot"><img src="photos/01-curbside.jpg" srcset="photos/01-curbside-640.jpg 640w, photos/01-curbside-800.jpg 800w, photos/01-curbside-1200.jpg 1200w, photos/01-curbside.jpg 1600w" sizes="(max-width:600px) 67vw, 100vw" width="1600" height="1200" alt="The red 1988 Fiero Formula parked at the curb on blocks, with its owner standing beside it" fetchpriority="high"><figcaption><span>The car as it sits today, up on blocks at the curb.</span><a href="#photos">All photos</a></figcaption></figure>
+  <figure class="shot"><picture><source media="(min-width:601px)" type="image/avif" srcset="photos/01-curbside-wide-900.avif 900w, photos/01-curbside-wide-1200.avif 1200w, photos/01-curbside-wide-1600.avif 1600w" sizes="100vw" width="1600" height="736"><source media="(min-width:601px)" srcset="photos/01-curbside-wide-900.jpg 900w, photos/01-curbside-wide-1200.jpg 1200w, photos/01-curbside-wide-1600.jpg 1600w" sizes="100vw" width="1600" height="736"><source type="image/avif" srcset="photos/01-curbside-640.avif 640w, photos/01-curbside-800.avif 800w, photos/01-curbside-1200.avif 1200w" sizes="67vw" width="1600" height="1200"><img src="photos/01-curbside.jpg" srcset="photos/01-curbside-640.jpg 640w, photos/01-curbside-800.jpg 800w, photos/01-curbside-1200.jpg 1200w, photos/01-curbside.jpg 1600w" sizes="67vw" width="1600" height="1200" alt="The red 1988 Fiero Formula parked at the curb on blocks, with its owner standing beside it" fetchpriority="high"></picture><figcaption><span>The car as it sits today, up on blocks at the curb.</span><a href="#photos">All photos</a></figcaption></figure>
  </header>
 
  <section class="band" id="videos">
@@ -422,9 +429,10 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
 <div class="view" id="v-photos" hidden>
  <header class="phead band"><div class="wrap"><h1>Photos</h1><p>The car as it is right now. Tap any photo to see it bigger.</p></div></header>
  <section class="band"><div class="wrap">
-  <div class="gal" id="gal"><button class="ph" type="button" data-i="0"><i style="aspect-ratio:4/3"><img src="photos/01-curbside-t.webp" alt="The Formula at the curb, up on blocks" width="640" height="480" loading="lazy" decoding="async"></i><span><b>01</b>The Formula at the curb, up on blocks</span></button><button class="ph" type="button" data-i="1"><i style="aspect-ratio:1/1"><img src="photos/02-sizing-it-up-t.webp" alt="Sizing it up with every hatch open" width="640" height="640" loading="lazy" decoding="async"></i><span><b>02</b>Sizing it up with every hatch open</span></button><button class="ph" type="button" data-i="2"><i style="aspect-ratio:1/1"><img src="photos/03-heads-in-t.webp" alt="Heads in the engine bay" width="640" height="640" loading="lazy" decoding="async"></i><span><b>03</b>Heads in the engine bay</span></button><button class="ph" type="button" data-i="3"><i style="aspect-ratio:1/1"><img src="photos/04-low-angle-t.webp" alt="Down low by the rear wheel" width="640" height="640" loading="lazy" decoding="async"></i><span><b>04</b>Down low by the rear wheel</span></button><button class="ph" type="button" data-i="4"><i style="aspect-ratio:4/3"><img src="photos/05-engine-bay-t.webp" alt="The 2.8L V6 behind the seats" width="640" height="480" loading="lazy" decoding="async"></i><span><b>05</b>The 2.8L V6 behind the seats</span></button><button class="ph" type="button" data-i="5"><i style="aspect-ratio:1/1"><img src="photos/06-fiero-cover-t.webp" alt="The Fiero plenum cover" width="640" height="640" loading="lazy" decoding="async"></i><span><b>06</b>The Fiero plenum cover</span></button><button class="ph" type="button" data-i="6"><i style="aspect-ratio:1/1"><img src="photos/07-interior-t.webp" alt="The tan interior" width="640" height="640" loading="lazy" decoding="async"></i><span><b>07</b>The tan interior</span></button><button class="ph" type="button" data-i="7"><i style="aspect-ratio:4/3"><img src="photos/08-the-wheel-t.webp" alt="Behind the wheel" width="640" height="480" loading="lazy" decoding="async"></i><span><b>08</b>Behind the wheel</span></button><button class="ph" type="button" data-i="8"><i style="aspect-ratio:3/4"><img src="photos/09-odometer-t.webp" alt="The odometer" width="480" height="640" loading="lazy" decoding="async"></i><span><b>09</b>The odometer</span></button><button class="ph" type="button" data-i="9"><i style="aspect-ratio:4/3"><img src="photos/10-pontiac-t.webp" alt="PONTIAC on the rear panel" width="640" height="480" loading="lazy" decoding="async"></i><span><b>10</b>PONTIAC on the rear panel</span></button><button class="ph" type="button" data-i="10"><i style="aspect-ratio:3/4"><img src="photos/11-front-trunk-t.webp" alt="Under the front hood" width="480" height="640" loading="lazy" decoding="async"></i><span><b>11</b>Under the front hood</span></button><button class="ph" type="button" data-i="11"><i style="aspect-ratio:4/3"><img src="photos/12-hood-up-t.webp" alt="Hood up in the evening sun" width="640" height="480" loading="lazy" decoding="async"></i><span><b>12</b>Hood up in the evening sun</span></button><button class="ph" type="button" data-i="12"><i style="aspect-ratio:4/3"><img src="photos/13-formula-t.webp" alt="The FORMULA badge" width="640" height="480" loading="lazy" decoding="async"></i><span><b>13</b>The FORMULA badge</span></button><button class="ph" type="button" data-i="13"><i style="aspect-ratio:1/1"><img src="photos/14-side-view-t.webp" alt="Side view with the cones out" width="640" height="640" loading="lazy" decoding="async"></i><span><b>14</b>Side view with the cones out</span></button></div>
+  <div class="gal" id="gal"><button class="ph" type="button" data-i="0"><i style="aspect-ratio:4/3"><img src="photos/01-curbside-t.webp" alt="The Formula at the curb, up on blocks" width="640" height="480" loading="lazy" decoding="async"></i><span><b>01</b>The Formula at the curb, up on blocks</span></button><button class="ph" type="button" data-i="1"><i style="aspect-ratio:1/1"><img src="photos/02-sizing-it-up-t.webp" alt="Sizing it up with every hatch open" width="640" height="640" loading="lazy" decoding="async"></i><span><b>02</b>Sizing it up with every hatch open</span></button><button class="ph" type="button" data-i="2"><i style="aspect-ratio:1/1"><img src="photos/03-heads-in-t.webp" alt="Heads in the engine bay" width="640" height="640" loading="lazy" decoding="async"></i><span><b>03</b>Heads in the engine bay</span></button><button class="ph" type="button" data-i="3"><i style="aspect-ratio:1/1"><img src="photos/04-low-angle-t.webp" alt="Down low by the rear wheel" width="640" height="640" loading="lazy" decoding="async"></i><span><b>04</b>Down low by the rear wheel</span></button><button class="ph" type="button" data-i="4"><i style="aspect-ratio:4/3"><img src="photos/05-engine-bay-t.webp" alt="Up on blocks next to the trailer" width="640" height="480" loading="lazy" decoding="async"></i><span><b>05</b>Up on blocks next to the trailer</span></button><button class="ph" type="button" data-i="5"><i style="aspect-ratio:1/1"><img src="photos/06-fiero-cover-t.webp" alt="The Fiero plenum cover" width="640" height="640" loading="lazy" decoding="async"></i><span><b>06</b>The Fiero plenum cover</span></button><button class="ph" type="button" data-i="6"><i style="aspect-ratio:1/1"><img src="photos/07-interior-t.webp" alt="The tan interior" width="640" height="640" loading="lazy" decoding="async"></i><span><b>07</b>The tan interior</span></button><button class="ph" type="button" data-i="7"><i style="aspect-ratio:4/3"><img src="photos/08-the-wheel-t.webp" alt="Behind the wheel" width="640" height="480" loading="lazy" decoding="async"></i><span><b>08</b>Behind the wheel</span></button><button class="ph" type="button" data-i="8"><i style="aspect-ratio:3/4"><img src="photos/09-odometer-t.webp" alt="The odometer" width="480" height="640" loading="lazy" decoding="async"></i><span><b>09</b>The odometer</span></button><button class="ph" type="button" data-i="9"><i style="aspect-ratio:4/3"><img src="photos/10-pontiac-t.webp" alt="PONTIAC on the rear panel" width="640" height="480" loading="lazy" decoding="async"></i><span><b>10</b>PONTIAC on the rear panel</span></button><button class="ph" type="button" data-i="10"><i style="aspect-ratio:3/4"><img src="photos/11-front-trunk-t.webp" alt="Under the front hood" width="480" height="640" loading="lazy" decoding="async"></i><span><b>11</b>Under the front hood</span></button><button class="ph" type="button" data-i="11"><i style="aspect-ratio:4/3"><img src="photos/12-hood-up-t.webp" alt="Hood up in the evening sun" width="640" height="480" loading="lazy" decoding="async"></i><span><b>12</b>Hood up in the evening sun</span></button><button class="ph" type="button" data-i="12"><i style="aspect-ratio:4/3"><img src="photos/13-formula-t.webp" alt="The FORMULA badge" width="640" height="480" loading="lazy" decoding="async"></i><span><b>13</b>The FORMULA badge</span></button><button class="ph" type="button" data-i="13"><i style="aspect-ratio:1/1"><img src="photos/14-side-view-t.webp" alt="Side view with the cones out" width="640" height="640" loading="lazy" decoding="async"></i><span><b>14</b>Side view with the cones out</span></button></div>
+  <div class="after"><a class="btn" href="#home">Watch the videos</a><a class="btn alt" href="#build">See the progress</a></div>
  </div></section>
- <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" type="button" id="lbx" aria-label="Close">Close</button><button class="lbn" type="button" id="lbp" aria-label="Previous photo">&lsaquo;</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="lbn" type="button" id="lbn" aria-label="Next photo">&rsaquo;</button></div>
+ <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="lbx" type="button" id="lbx" aria-label="Close">Close</button><button class="lbn" type="button" id="lbp" aria-label="Previous photo">&lsaquo;</button><figure><picture><source id="lbs" type="image/avif"><img id="lbi" alt=""></picture><figcaption id="lbc"></figcaption></figure><button class="lbn" type="button" id="lbn" aria-label="Next photo">&rsaquo;</button></div>
 </div>
 
 <!-- BUILD -->
@@ -440,6 +448,7 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
   <p class="small" style="margin-top:14px">Later stages are the general plan and may change once the work starts.</p>
   <h2 class="sh">Build log</h2>
   <ol class="log" id="log"></ol>
+  <div class="after"><a class="btn" href="#home">Watch the videos</a><a class="btn alt" href="#suggest">Suggest a video</a></div>
  </div></section>
 </div>
 
@@ -484,6 +493,7 @@ nav{view-transition-name:nav}::view-transition-old(root),::view-transition-new(r
 <div class="view" id="v-lost" hidden>
  <section class="band lost"><div class="wrap"><span class="n">404</span><h1 style="font-size:clamp(30px,5vw,56px);margin-top:16px">Page not found</h1><p style="max-width:48ch">This page may have moved, or the link may have a typo.</p><a class="btn" href="#home">Back to the videos</a></div></section>
 </div>
+<img class="pqr" src="qr.svg" alt="QR code that opens bdoggzz.github.io/project-fiero" width="96" height="96">
 </main>
 
 <footer class="band">
@@ -524,7 +534,9 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(document.startViewTransition&&!calm.matches&&h!=='videos'&&h!=='suggest')document.startViewTransition(show);else show()});
 /* photos */
 const PH=[...document.querySelectorAll('#gal .ph')];let pi=0,lastF=null;
-const lbShow=i=>{pi=(i+PH.length)%PH.length;const im=PH[pi].querySelector('img');$('lbi').src=im.src.replace(/-t\.webp$/,'.jpg');$('lbi').alt=im.alt;$('lbc').textContent=im.alt+'  ('+(pi+1)+' of '+PH.length+')';for(const d of [1,-1]){const n=PH[(pi+d+PH.length)%PH.length].querySelector('img');new Image().src=n.src.replace(/-t\.webp$/,'.jpg')}};
+let av=false;{const t=new Image();t.onload=()=>{av=t.width>0};t.src='data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAJwAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAL21kYXQSAAoIGAAGiAhoNCAyGRlHh4Yhh5555oAAAJBAyRxhSgnBjgTNEYw='}
+const lbShow=i=>{pi=(i+PH.length)%PH.length;const im=PH[pi].querySelector('img'),b=im.src.replace(/-t\.webp$/,'');$('lbs').srcset=b+'.avif';$('lbi').src=b+'.jpg';$('lbi').alt=im.alt;$('lbc').textContent=im.alt+'  ('+(pi+1)+' of '+PH.length+')';for(const d of [1,-1]){const n=PH[(pi+d+PH.length)%PH.length].querySelector('img');new Image().src=n.src.replace(/-t\.webp$/,av?'.avif':'.jpg')}};
+$('lbi').addEventListener('error',()=>{if($('lbs').hasAttribute('srcset'))$('lbs').removeAttribute('srcset')});
 const lbClose=()=>{$('lb').hidden=true;document.body.style.overflow='';if(lastF)lastF.focus()};
 PH.forEach((b,i)=>b.addEventListener('click',()=>{lastF=b;lbShow(i);$('lb').hidden=false;document.body.style.overflow='hidden';$('lbx').focus()}));
 $('lbx').onclick=lbClose;$('lbp').onclick=()=>lbShow(pi-1);$('lbn').onclick=()=>lbShow(pi+1);
@@ -560,19 +572,20 @@ const thumb=u=>{let m;if(m=u.match(/[?&]v=([\w-]+)/))return 'yt-'+m[1];if(m=u.ma
 const when=d=>Date.parse(d)||0;
 V.sort((a,b)=>when(b[2])-when(a[2]));
 {const L=V[0],el=$('latest');el.href=L[4];
-el.innerHTML=`<div class="th"><img src="thumbs/${thumb(L[4])}.webp" alt="" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()"></div><div><span class="k">Latest video</span><h3>${esc(L[1])}</h3><p class="meta">${esc(L[0])} &nbsp;/&nbsp; ${esc(L[2])}</p><span class="go">Watch on ${esc(L[0])}</span></div>`;}
+el.innerHTML=`<div class="th"><img src="thumbs/${thumb(L[4])}.webp" srcset="thumbs/${thumb(L[4])}-360.webp 360w, thumbs/${thumb(L[4])}.webp 640w" sizes="auto, (max-width:760px) 92vw, 50vw" alt="" width="640" height="360" loading="lazy" decoding="async" onerror="this.hasAttribute('srcset')?this.removeAttribute('srcset'):this.remove()"></div><div><span class="k">Latest video</span><h3>${esc(L[1])}</h3><p class="meta">${esc(L[0])} &nbsp;/&nbsp; ${esc(L[2])}</p><span class="go">Watch on ${esc(L[0])}</span></div>`;}
 const plats=['All','YouTube','TikTok','Instagram'];
 const STEP=matchMedia('(min-width:1400px)').matches?8:6;let plat='All',shown=STEP;
 $('plat').innerHTML=plats.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==='All'}">${p}</button>`).join('');
 $('plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;plat=b.dataset.p;shown=STEP;for(const x of $('plat').children)x.setAttribute('aria-pressed',x===b);draw()});
 const draw=()=>{
  const words=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
- const list=V.filter(v=>(plat==='All'||v[0]===plat)&&words.every(w=>(v[0]+' '+v[1]+' '+v[5]).toLowerCase().includes(w)));
+ const plain=plat==='All'&&!words.length;
+ const list=V.filter((v,k)=>!(plain&&k===0)&&(plat==='All'||v[0]===plat)&&words.every(w=>(v[0]+' '+v[1]+' '+v[5]).toLowerCase().includes(w)));
  const vis=list.slice(0,shown);
- $('count').textContent=(list.length>vis.length?'Showing '+vis.length+' of '+list.length:list.length+' of '+V.length)+' videos';
+ $('count').textContent=plain?(list.length>vis.length?'Showing '+vis.length+' of '+list.length:list.length)+' earlier videos':(list.length>vis.length?'Showing '+vis.length+' of '+list.length:list.length+' of '+V.length)+' videos';
  $('morewrap').hidden=list.length<=vis.length;
  $('more').textContent='Show more videos ('+(list.length-vis.length)+' left)';
- $('vids').innerHTML=list.length?vis.map(([p,t,d,l,u])=>`<a class="vid" href="${esc(u)}"><div class="th"><img src="thumbs/${thumb(u)}.webp" alt="" width="640" height="360" loading="lazy" decoding="async" onerror="this.remove()"><span>${esc(l)}</span></div><div class="meta"><b>${esc(p)}</b><span>${esc(d)}</span></div><h3>${esc(t)}</h3></a>`).join('')
+ $('vids').innerHTML=list.length?vis.map(([p,t,d,l,u])=>`<a class="vid" href="${esc(u)}"><div class="th"><img src="thumbs/${thumb(u)}.webp" srcset="thumbs/${thumb(u)}-360.webp 360w, thumbs/${thumb(u)}.webp 640w" sizes="auto, (max-width:600px) 92vw, (max-width:980px) 46vw, (min-width:1400px) 300px, 30vw" alt="" width="640" height="360" loading="lazy" decoding="async" onerror="this.hasAttribute('srcset')?this.removeAttribute('srcset'):this.remove()"><span>${esc(l)}</span></div><div class="meta"><b>${esc(p)}</b><span>${esc(d)}</span></div><h3>${esc(t)}</h3></a>`).join('')
   :`<div class="empty" role="status"><h3>No videos found</h3><p>Nothing matches "${esc($('q').value.trim())}"${plat!=='All'?' on '+esc(plat):''} yet. Try fuel, mounts or shifter, or suggest it as a video idea.</p><div><button class="btn plain" type="button" id="clear">Clear search</button><a class="btn alt" href="#suggest">Suggest it as a video</a></div></div>`;
  const c=$('clear');if(c)c.addEventListener('click',()=>{$('q').value='';plat='All';shown=STEP;for(const x of $('plat').children)x.setAttribute('aria-pressed',x.dataset.p==='All');draw();$('q').focus()});
 };
